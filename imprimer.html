@@ -1,0 +1,64 @@
+---
+layout: null
+permalink: /imprimer/
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Impression du classeur — {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/classeur.css' | relative_url }}">
+</head>
+<body>
+
+<aside class="panel" id="panel">
+  <h1>Impression du classeur</h1>
+  <p class="panel__status" id="status">Mise en page en cours…</p>
+
+  <form id="selection">
+    <fieldset>
+      <legend>Que faut-il imprimer ?</legend>
+      <label><input type="radio" name="mode" value="all" checked> Tout le classeur (index et chansons)</label>
+      <label><input type="radio" name="mode" value="range"> Une plage de numéros</label>
+      <div class="range-options">
+        <label>du n° <input type="number" id="range-from" min="1" step="1"> au n° <input type="number" id="range-to" min="1" step="1"></label>
+        <label><input type="checkbox" id="range-index" checked> avec la feuille d'index</label>
+      </div>
+      <label><input type="radio" name="mode" value="index"> La feuille d'index seule</label>
+    </fieldset>
+  </form>
+
+  <p class="panel__recap" id="recap"></p>
+  <ul class="panel__warnings" id="warnings"></ul>
+
+  <button type="button" id="print" disabled>Imprimer</button>
+
+  <details open>
+    <summary>Rangement dans le classeur</summary>
+    <table>
+      <thead><tr><th>N°</th><th>Chanson</th><th>Mise en page</th><th>Emplacement</th></tr></thead>
+      <tbody id="placement"></tbody>
+    </table>
+  </details>
+
+  <p class="panel__tips">Réglages d'impression : format A4, marges « aucune », échelle 100 %, sans en-têtes ni pieds de page. Imprimez toujours depuis le même navigateur : les mesures peuvent varier légèrement d'un navigateur à l'autre.</p>
+</aside>
+
+<div class="measure" id="measure" aria-hidden="true"></div>
+
+<main id="pages"></main>
+
+{% assign songs = site.songs | sort: "number" %}
+<div hidden>
+{% for song in songs %}
+<template class="song-source" data-number="{{ song.number }}" data-title="{{ song.title | strip | escape }}" data-singer="{{ song.singer | strip | escape }}" data-hidden="{% if song.hidden == true %}1{% endif %}" data-columns="{{ song.print_columns }}">
+{{ song.content }}
+</template>
+{% endfor %}
+</div>
+
+<script src="{{ '/assets/js/imprimer.js' | relative_url }}"></script>
+</body>
+</html>
