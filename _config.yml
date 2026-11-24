@@ -38,6 +38,12 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - brief.md
+  - README.md
+  - CODE_OF_CONDUCT.md
+  - hitchens-theme.gemspec
+  - lancer-kismar.sh
+  - arreter-kismar.sh
+  - qrcode.sh
 
 plugins:
   - jekyll-paginate
