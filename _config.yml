@@ -44,6 +44,8 @@ exclude:
   - lancer-kismar.sh
   - arreter-kismar.sh
   - qrcode.sh
+  - screenshot.png
+  - LICENSE.txt
 
 plugins:
   - jekyll-paginate
