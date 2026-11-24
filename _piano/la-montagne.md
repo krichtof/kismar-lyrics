@@ -1,3 +1,0 @@
----
-layout: song-piano
----

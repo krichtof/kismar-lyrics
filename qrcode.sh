@@ -4,7 +4,7 @@
 # local, démarre Jekyll, redirige le port 80 vers Jekyll, et génère les QR codes.
 #
 # Usage : ./lancer-kismar.sh <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]
-# Exemple : ./lancer-kismar.sh oasif.kismar.net PIANO-KISMAR untruclong123 4000 .
+# Exemple : ./lancer-kismar.sh odixverres.kismar.net PIANO-KISMAR untruclong123 4000 .
 
 set -euo pipefail
 
@@ -76,7 +76,7 @@ ${STYLE_COMMUN}
 <body>
   <h1>${TITRE}</h1>
   <h2>On chante, on boit, on s'marre</h2>
-  <h2>à Montpezat</h2>
+  <h2>à l'Ô Dix Verres</h2>
   <p class="note">Scannez ce code pour accéder aux paroles.</p>
   <img src="data:image/png;base64,${URL_B64}" alt="QR Site">
   <div class="details">

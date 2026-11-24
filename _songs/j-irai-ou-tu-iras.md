@@ -4,22 +4,6 @@ title: J'irai où tu iras
 singer: Celine Dion
 singer_name: Dion
 styles: pop
-tonalite: C
-grilles:
-  - label: Couplet
-    accords:
-      - nom: G
-      - nom: Em D C G
-  - label: Pont
-    accords:
-      - nom: Em D
-      - nom: C G
-      - nom: Em D C C7
-  - label: Refrain
-    accords:
-      - nom: G
-      - nom: C
-      - nom: Em D C G
 ---
 Chez moi les forêts se balancent et les toits grattent le ciel  
 Les eaux des torrents sont violence et les neiges sont éternelles  

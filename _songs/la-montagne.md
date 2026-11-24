@@ -4,21 +4,6 @@ title: La Montagne
 singer: Jean Ferrat
 singer_name: Ferrat
 styles: pop
-tonalite: G
-grilles:
-  - label: Couplet
-    accords:
-      - nom: G Em G Em
-      - nom: Am D D7 G
-      - nom: G Em Em Bm
-      - nom: C D D7 G G7
-  - label: Refrain
-    accords:
-      - nom: C D7 Bm
-      - nom: Am D7 G G7
-        notes: C Bm Am D7 G
-      - nom: G
-      - nom: Am
 ---
 Ils quittent un à un le pays  
 Pour s'en aller gagner leur vie  

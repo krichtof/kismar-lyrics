@@ -4,22 +4,6 @@ title: Cette année là
 singer: Claude Francois
 singer_name: Francois
 styles: pop
-tonalite: Do majeur (C)
-grilles:
-  - label: Couplet
-    accords:
-      - nom: C
-      - nom: F
-      - nom: G
-  - label: Pont
-    accords:
-      - nom: Dm
-      - nom: Am
-      - nom: G
-      - nom: Am
-      - nom: Dm
-      - nom: F
-      - nom: G
 ---
 Cette année-là  
 Je chantais pour la première fois  

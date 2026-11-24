@@ -4,7 +4,6 @@ title: L'ardeche
 singer: Les ardechois  
 singer_name: Ardechois  
 styles: pop  
-tonalite: E  
 ---  
 J’ai visité bien des grandes villes    
 J’ai vu Paris et sa banlieue  

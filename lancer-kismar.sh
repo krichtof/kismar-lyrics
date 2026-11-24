@@ -4,7 +4,7 @@
 # local, démarre Jekyll, redirige le port 80 vers Jekyll, et génère les QR codes.
 #
 # Usage : ./lancer-kismar.sh <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]
-# Exemple : ./lancer-kismar.sh oasif.kismar.net PIANO-KISMAR untruclong123 4000 .
+# Exemple : ./lancer-kismar.sh odixverres.kismar.net PIANO-KISMAR untruclong123 4000 .
 
 set -euo pipefail
 
