@@ -1,0 +1,39 @@
+---
+layout: default
+title: Page introuvable
+permalink: /404.html
+---
+
+{% include menu.html goto=true %}
+
+<main class="home" id="main" role="main" aria-label="Content">
+
+  <h1 class="content-title divided">Page introuvable</h1>
+
+  <p class="not-found__message" id="not-found-message">Cette page n'existe pas.</p>
+
+  <p class="not-found__back"><a href="{{ '/' | relative_url }}">Voir toutes les chansons</a></p>
+
+</main>
+
+<script>
+  // URL courte : /47/ (ou /47) redirige vers la chanson n° 47.
+  document.addEventListener("DOMContentLoaded", function () {
+    var base = {{ site.baseurl | jsonify }};
+    var path = window.location.pathname;
+    if (base && path.indexOf(base) === 0) {
+      path = path.slice(base.length);
+    }
+    var match = path.match(/^\/(\d+)\/?$/);
+    if (!match || !window.kismarSongUrl) {
+      return;
+    }
+    var url = window.kismarSongUrl(match[1]);
+    if (url) {
+      window.location.replace(url);
+    } else {
+      document.getElementById("not-found-message").textContent =
+        "Il n'y a pas de chanson n° " + match[1].replace(/^0+(?=\d)/, "") + ".";
+    }
+  });
+</script>

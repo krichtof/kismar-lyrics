@@ -12,6 +12,9 @@
         {% endif %}
       </li>
     {% endfor %}
+    {% if include.goto %}
+      <li class="site-navigation__goto">{% include goto-number.html %}</li>
+    {% endif %}
     </ul>
   </nav>
 {% endif %}

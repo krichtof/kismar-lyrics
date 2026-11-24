@@ -3,12 +3,16 @@ layout: default
 ---
 
 {% if site.data.menu %}
-  {% include menu.html %}
+  {% include menu.html goto=true %}
 {% else %}
   {% include back-link.html %}
 {% endif %}
 
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting" id="main" role="article" aria-label="Content">
+
+  {% if page.number %}
+    <p class="song-badge">n° <strong>{{ page.number }}</strong></p>
+  {% endif %}
 
   {% if page.title != "" %}
     <h1 class="post-title divided p-name" itemprop="name headline">

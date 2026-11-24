@@ -2,7 +2,7 @@
   <a href="{{ song.url | absolute_url }}" class="post-link">
     <div class="post-link__heading">
       <h1 class="post-link__title">      
-        {{ song.title }}
+        <span class="song-number">{{ song.number }}</span>{{ song.title }}
       </h1>
     </div>
     <span class="post-date">

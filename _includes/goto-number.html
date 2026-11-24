@@ -1,0 +1,7 @@
+<form class="goto-number" data-goto-number novalidate>
+  <label for="goto-number-input">n°</label>
+  <input id="goto-number-input" name="n" aria-label="Aller à la chanson numéro" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+  <button type="submit">OK</button>
+  <p class="goto-number__message" role="status" aria-live="polite"></p>
+</form>
+<script src="{{ '/assets/js/numeros.js' | relative_url }}" defer></script>

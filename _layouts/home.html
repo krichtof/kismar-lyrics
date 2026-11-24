@@ -3,11 +3,11 @@ layout: default
 ---
 
 {% if site.data.menu and site.paginate and site.paginate_path and paginator.page > 1 %}
-  {% include menu.html %}
+  {% include menu.html goto=true %}
 {% elsif site.paginate and site.paginate_path and paginator.page > 1 %}
   {% include back-link.html %}
 {% else %}
-  {% include menu.html %}
+  {% include menu.html goto=true %}
   <header class="site-masthead">
     {% if site.title %}
       <h1>
