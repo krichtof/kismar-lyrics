@@ -34,13 +34,6 @@ Il est toujours si grand, si lourd
 La force vient à me manquer  
 Je me demande si un jour  
 Nous aurons bien la liberté. »  
-You might also like  
-Girl, so confusing featuring lorde  
-Charli xcx & Lorde  
-Plaine Ma Plaine  
-Armand Mestral  
-Le taf du loup  
-Saïf (FRA)  
 
 Refrain  
 « Mais si nous tirons tous il tombera  
