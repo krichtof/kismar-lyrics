@@ -1,10 +1,12 @@
 {% assign menu = site.data.menu %}
+{% comment %} /singers.html doit correspondre au lien /singers du menu. {% endcomment %}
+{% assign current_url = page.url | remove: ".html" %}
 
 {% if menu %}
   <nav class="site-navigation" role="navigation">
     <ul>
     {% for item in site.data.menu %}
-      <li {% if page.url == item.url %}class="active"{% endif %}>
+      <li {% if current_url == item.url %}class="active"{% endif %}>
         {% if item.url contains 'http' %}
           <a href="{{ item.url }}">{{ item.title }}</a>
         {% else %}
