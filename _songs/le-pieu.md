@@ -1,10 +1,11 @@
 ---
 layout: song
 title: Le pieu
+number: 41
 singer: Marc Robine
 singer_name: Robine
 styles: chanson
-published: false
+hidden: true
 ---
 
 Du temps où je n'étais qu'un gosse  

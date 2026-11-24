@@ -1,6 +1,7 @@
 ---
 layout: song
 title: La déclaration d'amour
+number: 19
 singer: France Gall
 singer_name: Gall
 styles: chanson

@@ -30,7 +30,7 @@ layout: default
   </h1>
 
     <ul class="post-list">
-      {% assign songs = site.songs | sort: "title" %}
+      {% assign songs = site.songs | where_exp: "song", "song.hidden != true" | sort: "title" %}
       {% for song in songs %}
         {% include song-list-item.html %}
       {% endfor %}

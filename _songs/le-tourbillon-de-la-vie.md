@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Le tourbillon de la vie
+number: 46
 singer: Jeanne Moreau
 singer_name: Moreau
 styles: chanson

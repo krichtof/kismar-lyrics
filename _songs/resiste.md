@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Resiste
+number: 43
 singer: France Gall
 singer_name: Gall
 styles: chanson

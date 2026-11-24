@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Les bourgeois
+number: 8
 singer: Jacques Brel
 singer_name: Brel
 styles: chanson

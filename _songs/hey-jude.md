@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Hey Jude
+number: 26
 singer: The Beatles
 singer_name: Beatles
 styles: pop

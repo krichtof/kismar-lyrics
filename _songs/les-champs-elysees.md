@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Les champs-elysées
+number: 13
 singer: Joe Dassin
 singer_name: Dassin
 styles: chanson

@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Elle a fait un bébé toute seule
+number: 21
 singer: Jean-Jacques Goldman
 singer_name: Goldman
 styles: chanson

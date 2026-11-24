@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Le sud
+number: 45
 singer: Nino Ferrer
 singer_name: Ferrer
 styles: chanson

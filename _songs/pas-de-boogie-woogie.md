@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Pas de boogie woogie
+number: 40
 singer: Eddy Mitchell
 singer_name: Mitchell
 styles: chanson

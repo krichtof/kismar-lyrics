@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Amsterdam
+number: 3
 singer: Jacques Brel
 singer_name: Brel
 styles: chanson

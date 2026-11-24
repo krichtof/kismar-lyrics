@@ -1,6 +1,7 @@
 ---
 layout: song
 title: La complainte de la butte
+number: 16
 singer: Cora Vaucaire
 singer_name: Vaucaire
 styles: chanson, musette

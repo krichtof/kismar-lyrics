@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Manu chao
+number: 35
 singer: Les Wampas
 singer_name: Wampas
 styles: chanson

@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Mon amant de Saint-Jean
+number: 37
 singer: Lucienne Delyle
 singer_name: Delyle
 styles: musette

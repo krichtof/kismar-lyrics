@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Walk on the wild side
+number: 48
 singer: Lou Reed
 singer_name: Reed
 styles: pop

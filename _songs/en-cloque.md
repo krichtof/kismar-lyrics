@@ -1,6 +1,7 @@
 ---
 layout: song
 title: En cloque
+number: 22
 singer: Renaud
 singer_name: Renaud
 styles: chanson

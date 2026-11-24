@@ -1,6 +1,7 @@
 ---  
 layout: song  
 title: L'ardeche  
+number: 4
 singer: Les ardechois  
 singer_name: Ardechois  
 styles: pop  

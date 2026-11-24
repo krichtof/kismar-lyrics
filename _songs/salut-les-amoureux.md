@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Salut les amoureux
+number: 44
 singer: Joe Dassin
 singer_name: Dassin
 styles: chanson

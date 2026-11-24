@@ -1,6 +1,7 @@
 ---
 layout: song
 title: La chanson de Prévert
+number: 14
 singer: Serge Gainsbourg
 singer_name: Gainsbourg
 styles: chanson

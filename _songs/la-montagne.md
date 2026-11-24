@@ -1,6 +1,7 @@
 ---
 layout: song
 title: La Montagne
+number: 38
 singer: Jean Ferrat
 singer_name: Ferrat
 styles: pop

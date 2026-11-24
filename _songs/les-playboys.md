@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Les playboys
+number: 42
 singer: Jacques Dutronc
 singer_name: Dutronc
 styles: chanson

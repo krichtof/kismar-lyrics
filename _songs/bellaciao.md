@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Bellaciao
+number: 7
 singer: Chant populaire
 singer_name: Chant populaire
 styles: chanson

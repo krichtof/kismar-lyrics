@@ -1,10 +1,11 @@
 ---
 layout: song
 title: Un autre monde
+number: 5
 singer: Téléphone
 singer_name: Téléphone
 styles: chanson
-published: false
+hidden: true
 ---
 Je rêvais d'Un autre monde  
 Où la terre serait ronde  

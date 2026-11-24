@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Allo maman bobo
+number: 2
 singer: Alain Souchon
 singer_name: Souchon
 styles: chanson

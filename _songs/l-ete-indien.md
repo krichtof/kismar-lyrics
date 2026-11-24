@@ -1,10 +1,11 @@
 ---
 layout: song
 title: L'été indien
+number: 23
 singer: Joe Dassin
 singer_name: Dassin
 styles: chanson
-published: false
+hidden: true
 ---
 Tu sais, je n´ai jamais été aussi heureux que ce matin-là  
 Nous marchions sur une plage un peu comme celle-ci  

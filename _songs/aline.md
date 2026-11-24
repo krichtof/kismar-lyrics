@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Aline
+number: 1
 singer: Christophe
 singer_name: Christophe
 styles: chanson

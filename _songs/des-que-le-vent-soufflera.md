@@ -1,6 +1,7 @@
 ---
 layout: song
 title: Dès que le vent soufflera
+number: 20
 singer: Renaud
 singer_name: Renaud
 styles: chanson
