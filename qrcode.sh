@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# lancer-kismar.sh — Lance le hotspot Wi-Fi pour Piano Kismar, configure le DNS
-# local, démarre Jekyll, redirige le port 80 vers Jekyll, et génère les QR codes.
+# qrcode.sh — Génère le QR code du site en ligne (https://<domaine>) et une page
+# à imprimer pour y accéder, dans ~/kismar-qrcodes/. Ne lance ni hotspot ni Jekyll.
 #
-# Usage : ./lancer-kismar.sh <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]
-# Exemple : ./lancer-kismar.sh odixverres.kismar.net PIANO-KISMAR untruclong123 4000 .
+# Usage : ./qrcode.sh <domaine>
+# Exemple : ./qrcode.sh odixverres.kismar.net
 
 set -euo pipefail
 

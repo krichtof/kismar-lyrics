@@ -1,196 +1,139 @@
----
-layout: page
-title: "Hitchens"
----
+# Le Piano Kismar — paroles
 
-An inarguably well-designed [Jekyll](http://jekyllrb.com) theme by [Pat Dryburgh](https://patdryburgh.com).
+Site des paroles du **Piano Kismar**, spectacle participatif de piano-chant dans les bars.
 
-![Hitchens Preview](https://raw.githubusercontent.com/patdryburgh/hitchens/master/screenshot.png)
+- Le **public** lit les paroles sur son téléphone, sur le site en ligne ou sur le hotspot Wi-Fi du pianiste.
+- Le **pianiste** joue avec un **classeur A4** de feuilles imprimées depuis la page `/imprimer/`, sur lesquelles il note les accords au stylo.
+- Chaque chanson a un **numéro fixe** : le public annonce « la 47 ! », et tout le monde la trouve tout de suite.
 
-Undoubtably one of the great minds of our time, [Christopher Hitchens](https://en.wikipedia.org/wiki/Christopher_Hitchens) challenged his readers to think deeply on topics of politics, religion, war, and science. This Jekyll theme's design is inspired by the trade paperback version his book, [Arguably](https://en.wikipedia.org/wiki/Arguably), and is dedicated to his memory.
+Le site est construit avec [Jekyll](https://jekyllrb.com) et hébergé sur GitHub Pages (`odixverres.kismar.net`). Le thème de départ est [Hitchens](https://github.com/patdryburgh/hitchens).
 
-## Quick Start
+## Travailler en local
 
-This theme is, itself, a Jekyll blog, meaning the code base you see has everything you need to run a Jekyll powered blog!
-
-To get started quickly, follow the instructions below:
-
-1. Click the `Fork` button at the top of [the repository](https://github.com/patdryburgh/hitchens/);
-2. Go to your forked repo's `Settings` screen;
-3. Scroll down to the `GitHub Pages` section;
-4. Under `Source`, select the `Master` branch;
-5. Hit `Save`.
-6. Follow [Jekyll's instructions to configure your new Jekyll site](https://jekyllrb.com/docs/configuration/).
-
-## Manual Installation
-
-If you've already created your Jekyll site or are comfortable with the command line, you can follow [Jekyll's Quickstart instructions](https://jekyllrb.com/docs/) add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem "hitchens-theme"
+```sh
+bundle install
+bundle exec jekyll serve
 ```
 
-And add the following lines to your Jekyll site's `_config.yml`:
+Le site est alors sur <http://localhost:4000>, la page d'impression sur <http://localhost:4000/imprimer/>.
+
+## Les chansons
+
+Chaque chanson est un fichier Markdown dans `_songs/`. Les paroles sont la seule source : le site public et les feuilles imprimées sont générés à partir des mêmes fichiers.
 
 ```yaml
-theme: hitchens-theme
+---
+layout: song
+title: Les uns contre les autres
+number: 47
+singer: Michel Berger
+singer_name: Berger
+styles: pop
+---
+On dort les uns contre les autres  
+On vit les uns avec les autres  
+
+Couplet suivant…
 ```
 
-Depending on your [site's configuration](https://jekyllrb.com/docs/configuration/options/), you may also need to add:
+- Chaque vers se termine par **deux espaces**, sinon le site public le colle au vers suivant. Les feuilles imprimées, elles, respectent les retours à la ligne dans tous les cas.
+- Une ligne vide sépare deux couplets.
+- `singer_name` sert au tri de la liste par interprète.
+- `youtube` (facultatif) : identifiant d'une vidéo YouTube affichée sous les paroles.
 
-```yaml
-ignore_theme_config: true
+### Clés propres au classeur
+
+| Clé | Valeurs | Rôle |
+|---|---|---|
+| `number` | entier | Numéro fixe de la chanson. **Jamais modifié ni réattribué.** |
+| `hidden` | `true` ou absent | Chanson **masquée** : absente des listes, de « Aller au n° » et des URL courtes, mais imprimée dans le classeur et présente dans l'index. Sa page reste accessible si l'on connaît son adresse. |
+| `print_columns` | `1`, `2` ou absent | **Facultatif, à ne pas remplir par défaut.** Force le nombre de colonnes à l'impression si le choix automatique ne convient pas. |
+
+### Ajouter une chanson
+
+1. Créer le fichier dans `_songs/` (nom en minuscules, sans accents, avec des tirets).
+2. Lancer `ruby scripts/check_numbers.rb` : le script affiche le **prochain numéro libre**. Le mettre dans `number`.
+3. Relancer `ruby scripts/check_numbers.rb` : il ne doit signaler aucune erreur.
+4. Ouvrir `/imprimer/`. La mise en page est calculée toute seule.
+5. Imprimer **la plage de numéros** des nouvelles chansons, avec la feuille d'index.
+6. Ranger les feuilles selon le tableau « Rangement dans le classeur » de la page, et remplacer la feuille d'index.
+
+### Masquer une chanson
+
+Ajouter `hidden: true`. Elle disparaît du site public mais reste dans le classeur.
+
+### Retirer définitivement une chanson
+
+Supprimer son fichier, puis enlever ses feuilles du classeur. Son numéro n'est pas réutilisé (le prochain numéro libre est toujours le plus grand + 1).
+
+### Le script de contrôle
+
+`ruby scripts/check_numbers.rb` (Ruby seul, sans gem) signale :
+
+- les chansons sans numéro ou avec un numéro invalide ;
+- les numéros en double ;
+- les valeurs invalides de `hidden` et `print_columns` ;
+- tout `published: false` restant (à remplacer par `hidden: true`).
+
+Il affiche ensuite le prochain numéro libre. Il sort avec le code 1 s'il trouve une erreur.
+
+## Le site public
+
+- Le numéro de chaque chanson apparaît dans les listes (par titre et par interprète) et en haut à droite de sa page.
+- Le champ **« n° »** du menu permet d'aller directement à une chanson. Il reste visible pendant qu'on fait défiler les paroles.
+- Les **URL courtes** `/47/` mènent à la chanson n° 47. Elles passent par la page `404.html` et le fichier `assets/js/numeros.js`, généré par Jekyll à partir des numéros : il n'y a aucune liste à tenir à la main.
+
+## Le classeur du pianiste
+
+### Principe
+
+- Classeur à anneaux, pochettes plastique. Chaque pochette contient **deux feuilles dos à dos**, imprimées sur une seule face : l'une vers l'avant, l'autre vers l'arrière.
+- Classeur ouvert, on voit à gauche la **face arrière** de la pochette N et à droite la **face avant** de la pochette N+1.
+- **Pochette 1 = l'index** : face avant triée par titre, face arrière triée par numéro.
+- Les chansons commencent en **pochette 2, face avant**, et se suivent par numéro.
+- Une chanson de **2 pages ou plus commence sur une face arrière** (à gauche), pour que ses deux premières pages soient en face à face. Si la face disponible est une face avant, elle reste vide. Une 3e page, rare, se trouve au verso : on tourne une fois.
+
+**Rien d'imprimé ne dépend de cet emplacement** : chaque feuille porte seulement son numéro en haut à droite, avec des marges de 20 mm des deux côtés. N'importe quelle feuille peut donc aller sur n'importe quelle face. Si une chanson change de taille, seules ses propres feuilles sont à réimprimer. Les emplacements « P12 arrière », etc. ne sont affichés qu'à l'écran, sur `/imprimer/`, pour aider au rangement.
+
+### La page `/imprimer/`
+
+Elle n'a aucun lien depuis le site et n'est pas indexée par les moteurs de recherche. Au chargement, elle mesure chaque chanson dans le navigateur et choisit la première mise en page qui tient :
+
+1. 1 colonne sur 1 page, en 16,5 pt ;
+2. 1 colonne sur 2 pages, en réduisant la police jusqu'à 14 pt si besoin ;
+3. 2 colonnes sur 2 pages, en réduisant la police jusqu'à 14 pt si besoin ;
+4. en dernier recours, 3 pages.
+
+Le panneau du haut (non imprimé) permet de choisir : **tout le classeur**, **une plage de numéros** (avec ou sans l'index) ou **la feuille d'index seule**. Il affiche le nombre de feuilles à imprimer, les pochettes concernées, les éventuelles alertes et le tableau de rangement.
+
+### Imprimer
+
+- Réglages : **format A4, marges « aucune », échelle 100 %, sans en-têtes ni pieds de page**.
+- Imprimez **toujours depuis le même navigateur** : les mesures peuvent varier légèrement d'un navigateur à l'autre, et donc les emplacements affichés.
+- Pour faire imprimer en boutique, choisissez « Enregistrer en PDF » avec ces mêmes réglages et apportez le fichier.
+- La police d'impression, Fira Sans, est embarquée dans le site (`assets/fonts/`, licence OFL).
+
+## Le hotspot Wi-Fi
+
+Pour jouer dans un bar sans réseau, l'ordinateur du pianiste sert le site sur son propre hotspot Wi-Fi.
+
+```sh
+./lancer-kismar.sh <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]
+# exemple :
+./lancer-kismar.sh odixverres.kismar.net PIANO-KISMAR untruclong123 4000 .
 ```
 
-And then on the command line, execute:
+`lancer-kismar.sh` lance le hotspot Wi-Fi, configure le DNS local (le domaine pointe vers l'ordinateur), démarre Jekyll, redirige le port 80 vers Jekyll et génère les QR codes dans `~/kismar-qrcodes/`. Il demande le mot de passe `sudo` (DNS et redirection de port) et a besoin de `nmcli`, `qrencode`, `bundle` et `iptables`.
 
-    $ bundle
-
-Or install the theme yourself as:
-
-    $ gem install hitchens-theme
-
-## Usage
-
-### Home Layout
-
-The `home` layout presents a list of articles ordered chronologically. The theme uses [Jekyll's built-in pagination](https://jekyllrb.com/docs/pagination/#enable-pagination) which can be configured in your `_config.yml` file.
-
-The masthead of the home page is derived from the `title` and `description` set in your site's `_config.yml` file.
-
-#### Navigation
-
-To include a navigation menu in your site's masthead and footer:
-
-1. Create a `_data` directory in the root of your site.
-2. Add a `menu.yml` file to the `_data` directory.
-3. Use the following format to list your menu items:
-
-```
-- title: About
-  url: /about.html
-
-- title: Source
-  url: https://github.com/patdryburgh/hitchens
+```sh
+./arreter-kismar.sh [port-jekyll]
 ```
 
-Be sure to start your `url`s with a `/`.
+`arreter-kismar.sh` coupe Jekyll, retire la redirection de port et coupe le hotspot.
 
-#### Pagination
+`qrcode.sh <domaine>` génère seulement le QR code et la page à imprimer qui mènent au site en ligne (`https://<domaine>`), sans hotspot.
 
-To paginate your posts, add the following line to your site's `Gemfile`:
+## Licences
 
-```
-gem "jekyll-paginate"
-```
-
-Then, add the following lines to your site's `_config.yml` file:
-
-```
-plugins:
-  - jekyll-paginate
-
-paginate: 20
-paginate_path: "/page/:num/"
-```
-
-You can set the `paginate` and `paginate_path` settings to whatever best suits you.
-
-#### Excerpts
-
-To show [excerpts](https://jekyllrb.com/docs/posts/#post-excerpts) of your blog posts on the home page, add the following settings to your site's `_config.yml` file:
-
-```
-show_excerpts: true
-```
-
-By default, excerpts that have more than 140 characters will be truncated to 20 words. In order to override the number of words you'd like to show for your excerpts, add the following setting to your site's `_config.yml` file:
-
-```
-excerpt_length: 20
-```
-
-To disable excerpt truncation entirely, simply set `excerpt_length` to `0` in your site's `_config.yml` file, like so:
-
-```
-excerpt_length: 0
-```
-
-If you do this, the theme will still respect Jekyll's `excerpt_separator` feature as [described in the Jekyll documentation](https://jekyllrb.com/docs/posts/#post-excerpts).
-
-
-#### Title-less Posts
-
-If you want to publish posts that don't have a title, add the following setting to the [front matter](https://jekyllrb.com/docs/frontmatter/) of the post:
-
-```
-title: ""
-```
-
-When you do this, the home page will display a truncated [excerpt](https://jekyllrb.com/docs/posts/#post-excerpts) of the first paragraph of your post.
-
-Note that setting `excerpt_length` in your site's `_config.yml` file will set the length of _all_ excerpts, regardless of whether the post has a title or not. For posts with a title, the excerpt will appear under the title and slightly lighter. For title-less posts, the excerpt will appear as if it were a title.
-
-### Post Layout
-
-A sparsely decorated layout designed to present long-form writing in a manner that's pleasing to read.
-
-To use the post layout, add the following to your post's [front matter](https://jekyllrb.com/docs/frontmatter/):
-
-```
-layout: post
-```
-
-### Icons
-
-The [JSON Feed spec](https://jsonfeed.org/version/1) states that feeds should include an icon. To add your icon, add the following line in your site's `_config.yml` file:
-
-```
-feed_icon: /assets/images/icon-512.png
-```
-
-Then, replace the `/assets/images/icon-512.png` file with your own image.
-
-### Credits
-
-The theme credits that appear at the bottom of each page can be turned off by including the following line in your site's `_config.yml` file:
-
-```
-hide_credits: true
-```
-
-### Search
-
-The theme uses a [custom DuckDuckGo Search Form](https://ddg.patdryburgh.com) that can be turned off by including the following line in your site's `_config.yml` file: 
-
-```
-hide_search: true
-```
-
-### Font
-
-I spent a good amount of time trying to identify the font used on the front cover of the trade paperback version of Arguably. Unfortunately, I failed to accurately identify the exact font used. If you happen to know what font is used on the book cover, I would appreciate you [letting me know](mailto:hello@patdryburgh.com) :)
-
-The theme includes a version of [EB Garamond](https://fonts.google.com/specimen/EB+Garamond), designed by Georg Duffner and Octavio Pardo. It's the closest alternative I could come up with that included an open license to include with the theme.
-
-A [copy of the license](https://github.com/patdryburgh/hitchens/blob/master/assets/fonts/OFL.txt) has been included in the `assets` folder and must be included with any distributions of this theme that include the EB Garamond font files.
-
-## Contributing & Requesting Features
-
-Bug reports, feature requests, and pull requests are welcome on GitHub at [https://github.com/patdryburgh/hitchens](https://github.com/patdryburgh/hitchens).
-
-This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`.
-
-The theme is setup just like a normal Jekyll site. To test the theme, run `bundle exec jekyll serve` and open your browser at `http://localhost:4000`. This starts a Jekyll server using the theme. Add pages, documents, data, etc. like normal to test the theme's contents. As you make modifications to the theme and to your content, your site will regenerate and you should see the changes in the browser after a refresh, just like normal.
-
-## License
-
-The code for this theme is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
-
-The font, EB Garamond, is Copyright 2017 The EB Garamond Project Authors and licensed under the [SIL Open Font License Version 1.1](https://github.com/patdryburgh/hitchens/blob/master/assets/fonts/OFL.txt).
-
-Graphics are released to the public domain.
+- Thème Hitchens : licence MIT (`LICENSE.txt`).
+- Polices EB Garamond et Fira Sans : SIL Open Font License (`assets/fonts/OFL.txt`, `assets/fonts/OFL-FiraSans.txt`).
