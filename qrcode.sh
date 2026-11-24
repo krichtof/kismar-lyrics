@@ -10,38 +10,26 @@ set -euo pipefail
 
 # --- Paramètres ---
 DOMAIN="${1:?Usage: $0 <domaine>}"
-SSID="${2:-PIANO-KISMAR}"
-WIFI_PASS="${3:-je chante}"
-JEKYLL_PORT="${4:-4000}"
-JEKYLL_DIR="${5:-.}"
-IFACE="wlo1"
-HOTSPOT_PROFILE="Hotspot"
-HOTSPOT_IP="10.42.0.1"
 OUTPUT_DIR="$HOME/kismar-qrcodes"
-JEKYLL_LOG="$OUTPUT_DIR/jekyll.log"
-JEKYLL_PID_FILE="$OUTPUT_DIR/jekyll.pid"
 
 mkdir -p "$OUTPUT_DIR"
 
 echo "=== Configuration de Kismar ==="
 echo "Domaine cible   : $DOMAIN"
-echo "SSID            : $SSID"
 echo
 
 # --- 1. Vérifier les dépendances ---
 if ! command -v "qrencode" &> /dev/null; then
-  echo "❌ '$cmd' n'est pas installé."
+  echo "❌ 'qrencode' n'est pas installé."
   exit 1
 fi
 
-
-
-# --- 8. Générer les QR codes ---
-echo "→ Génération des QR codes..."
+# --- 2. Générer le QR code ---
+echo "→ Génération du QR code..."
 qrencode -o "$OUTPUT_DIR/url-qrcode.png" -s 10 "https://${DOMAIN}"
 
-# --- 9. Générer les deux pages imprimables (Wi-Fi / Site) ---
-echo "→ Génération des pages à imprimer..."
+# --- 3. Générer la page à imprimer ---
+echo "→ Génération de la page à imprimer..."
 URL_B64=$(base64 -w 0 "$OUTPUT_DIR/url-qrcode.png")
 
 TITRE="PIANO KISMAR"
@@ -62,7 +50,7 @@ STYLE_COMMUN=$(cat << 'CSSEOF'
 CSSEOF
 )
 
-# --- Page 2 : Site ---
+# --- Page : accès au site ---
 cat > "$OUTPUT_DIR/page-site.html" << HTMLEOF
 <!DOCTYPE html>
 <html lang="fr">
@@ -87,7 +75,7 @@ ${STYLE_COMMUN}
 HTMLEOF
 
 echo
-echo "✓ QR codes générés dans : $OUTPUT_DIR"
+echo "✓ Fichiers générés dans : $OUTPUT_DIR"
 echo "  - url-qrcode.png    (image seule)"
 echo "  - page-site.html    (page à imprimer — accès au site)"
 echo
