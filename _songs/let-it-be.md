@@ -3,7 +3,6 @@ layout: song
 title: Let it be
 number: 34
 singer: The Beatles
-singer_name: Beatles
 styles: pop
 youtube: F11YKnRPkng
 ---

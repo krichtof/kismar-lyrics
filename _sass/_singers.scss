@@ -1,0 +1,55 @@
+// Page « Chanteurs » : chansons regroupées par chanteur, le chanteur en intertitre.
+
+.singer-groups {
+  margin: 1em 0;
+}
+
+.singer-group {
+  padding: .6em .25em .8em;
+  border-bottom: 1px solid rgba($brand-color, 0.15);
+}
+
+// Le chanteur est l'information principale ; son nom de tri ressort en doré.
+.singer-group__name {
+  margin: 0 0 .2em;
+  font-size: 1em;
+  font-weight: normal;
+  text-align: left;
+  color: $text-color;
+
+  strong {
+    color: $brand-color;
+    font-weight: 600;
+  }
+}
+
+.singer-group__songs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.singer-group__song {
+  display: flex;
+  align-items: baseline;
+  padding: .15em 0 .15em .2em;
+  font-size: .8em;
+  color: $muted-text-color;
+  text-decoration: none;
+  transition: color .125s ease-in-out;
+
+  &:hover,
+  &:focus {
+    color: $brand-color;
+  }
+
+  .song-number {
+    flex: none;
+    min-width: 1.6em;
+    margin-right: .2em;
+  }
+}
+
+.singer-group__title {
+  min-width: 0;
+}

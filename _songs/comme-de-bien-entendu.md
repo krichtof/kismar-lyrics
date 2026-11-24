@@ -3,7 +3,6 @@ layout: song
 title: Comme de bien entendu
 number: 15
 singer: Arletty
-singer_name: Arletty
 styles: chanson, musette
 ---
 Voici, contée sur une valse musette,  

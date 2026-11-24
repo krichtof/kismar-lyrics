@@ -3,7 +3,6 @@ layout: song
 title: C'est toi que je t'aime
 number: 11
 singer: Les Inconnus
-singer_name: Inconnus
 styles: chanson, rock
 hidden: true
 ---

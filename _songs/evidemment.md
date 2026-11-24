@@ -3,7 +3,6 @@ layout: song
 title: Evidemment
 number: 24
 singer: France Gall
-singer_name: Gall
 styles: chanson
 ---
 Y a comme un goût amer en nous  

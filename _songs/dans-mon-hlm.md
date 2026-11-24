@@ -3,7 +3,6 @@ layout: song
 title: Dans mon HLM
 number: 18
 singer: Renaud
-singer_name: Renaud
 styles: chanson
 hidden: true
 ---

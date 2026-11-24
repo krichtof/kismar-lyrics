@@ -3,7 +3,6 @@ layout: song
 title: Femme libérée
 number: 25
 singer: Cookie Dingler
-singer_name: Dingler
 styles: chanson
 ---
   

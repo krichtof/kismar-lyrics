@@ -3,7 +3,6 @@ layout: song
 title: Cendrillon
 number: 10
 singer: Téléphone
-singer_name: Téléphone
 styles: chanson, rock
 ---
 

@@ -3,7 +3,6 @@ layout: song
 title: La complainte de la butte
 number: 16
 singer: Cora Vaucaire
-singer_name: Vaucaire
 styles: chanson, musette
 ---
 En haut de la rue Saint-Vincent, un poète et une inconnue,  

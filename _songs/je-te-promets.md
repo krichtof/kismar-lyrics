@@ -3,7 +3,6 @@ layout: song
 title: Je te promets
 number: 32
 singer: Johnny Hallyday
-singer_name: Hallyday
 styles: chanson
 ---
 Je te promets le sel au baiser de ma bouche  

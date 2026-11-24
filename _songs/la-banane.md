@@ -3,7 +3,6 @@ layout: song
 title: La banane
 number: 6
 singer: Philippe Katerine
-singer_name: Philippe Katerine
 styles: pop
 ---
 Non je ne veux plus jamais travailler  

@@ -3,7 +3,6 @@ layout: song
 title: J'aime les filles
 number: 28
 singer: Jacques Dutronc
-singer_name: Dutronc
 styles: chanson
 ---
 J'Aime Les Filles de chez Castel  

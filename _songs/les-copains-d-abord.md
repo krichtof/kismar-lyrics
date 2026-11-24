@@ -3,7 +3,6 @@ layout: song
 title: "Les copains d'abord"
 number: 17
 singer: "Georges Brassens"
-singer_name: Brassens
 styles: chanson
 ---
 Non, ce n'était pas le radeau  

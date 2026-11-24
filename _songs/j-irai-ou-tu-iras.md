@@ -3,7 +3,6 @@ layout: song
 title: J'irai où tu iras
 number: 33
 singer: Celine Dion
-singer_name: Dion
 styles: pop
 ---
 Chez moi les forêts se balancent et les toits grattent le ciel  

@@ -3,7 +3,6 @@ layout: song
 title: La java de Broadway
 number: 30
 singer: Michel Sardou
-singer_name: Sardou
 styles: chanson
 ---
 Quand on fait la java, le sam'di à Broadway,  

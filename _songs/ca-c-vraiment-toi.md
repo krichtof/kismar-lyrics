@@ -3,7 +3,6 @@ layout: song
 title: Ca, c'est vraiment toi !
 number: 9
 singer: Téléphone
-singer_name: Téléphone
 styles: chanson, rock
 ---
 

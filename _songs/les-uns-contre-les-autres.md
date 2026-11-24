@@ -3,7 +3,6 @@ layout: song
 title: Les uns contre les autres
 number: 47
 singer: Michel Berger
-singer_name: Berger
 styles: chanson
 ---
 On dort les uns contre les autres  

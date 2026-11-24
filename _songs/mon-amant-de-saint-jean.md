@@ -3,7 +3,6 @@ layout: song
 title: Mon amant de Saint-Jean
 number: 37
 singer: Lucienne Delyle
-singer_name: Delyle
 styles: musette
 ---
 je ne sais pourquoi j'allais danser à  st jean aux musettes  

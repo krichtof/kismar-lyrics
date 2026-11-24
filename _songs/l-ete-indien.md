@@ -3,7 +3,6 @@ layout: song
 title: L'été indien
 number: 23
 singer: Joe Dassin
-singer_name: Dassin
 styles: chanson
 hidden: true
 ---

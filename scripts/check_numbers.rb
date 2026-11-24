@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Contrôle la numérotation des chansons de _songs/.
+# Contrôle la numérotation et les chanteurs des chansons de _songs/.
 #
 # Usage : ruby scripts/check_numbers.rb [dossier]   (par défaut : _songs/)
 #
@@ -10,7 +10,12 @@
 #   - les numéros en double ;
 #   - les valeurs invalides de `hidden` (true ou absent) et de
 #     `print_columns` (1, 2 ou absent) ;
-#   - tout `published: false` restant (à remplacer par `hidden: true`).
+#   - tout `published: false` restant (à remplacer par `hidden: true`) ;
+#   - les chansons sans chanteur (`singer`) ;
+#   - tout `singer_name` restant (remplacé par la règle du dernier mot,
+#     ou par `singer_sort` pour les exceptions) ;
+#   - un même chanteur écrit de deux façons (casse ou accents différents),
+#     ou avec des `singer_sort` différents d'une chanson à l'autre.
 # Affiche ensuite le prochain numéro libre.
 #
 # Sort avec le code 1 s'il y a au moins une erreur.
@@ -31,8 +36,15 @@ rescue Psych::Exception => e
   { "__yaml_error__" => e.message }
 end
 
+# Nom sans casse ni accents, pour repérer un même chanteur écrit de deux façons.
+def normalize(text)
+  text.unicode_normalize(:nfd).gsub(/\p{Mn}/, "").downcase.gsub(/\s+/, " ").strip
+end
+
 errors = []
 numbers = Hash.new { |h, k| h[k] = [] }
+singers = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = [] } }   # normalisé → orthographe → fichiers
+singer_sorts = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = [] } } # chanteur → singer_sort → fichiers
 
 files = Dir.glob(File.join(SONGS_DIR, "*.md")).sort
 files.each do |path|
@@ -68,6 +80,33 @@ files.each do |path|
   if data["published"] == false
     errors << "#{name} : published: false restant, à remplacer par hidden: true"
   end
+
+  singer = data["singer"].to_s.strip
+  if singer.empty?
+    errors << "#{name} : pas de chanteur (singer)"
+  else
+    singers[normalize(singer)][singer] << name
+    singer_sorts[singer][data["singer_sort"].to_s.strip] << name
+  end
+
+  if data.key?("singer_name")
+    errors << "#{name} : singer_name n'est plus utilisé (le tri se fait sur le dernier mot " \
+              "de singer ; utiliser singer_sort seulement pour une exception)"
+  end
+end
+
+singers.each_value do |spellings|
+  next if spellings.size < 2
+
+  detail = spellings.map { |spelling, names| "« #{spelling} » (#{names.join(', ')})" }.join(" / ")
+  errors << "même chanteur écrit de plusieurs façons : #{detail}"
+end
+
+singer_sorts.each do |singer, sorts|
+  next if sorts.size < 2
+
+  detail = sorts.map { |sort, names| "#{sort.empty? ? '(aucun)' : "« #{sort} »"} (#{names.join(', ')})" }.join(" / ")
+  errors << "« #{singer} » a des singer_sort différents : #{detail}"
 end
 
 numbers.sort.each do |number, names|

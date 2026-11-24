@@ -3,7 +3,6 @@ layout: song
 title: Un autre monde
 number: 5
 singer: Téléphone
-singer_name: Téléphone
 styles: chanson
 hidden: true
 ---

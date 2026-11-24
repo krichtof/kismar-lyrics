@@ -3,7 +3,6 @@ layout: song
 title: Le pieu
 number: 41
 singer: Marc Robine
-singer_name: Robine
 styles: chanson
 hidden: true
 ---

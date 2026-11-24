@@ -3,7 +3,6 @@ layout: song
 title: Hey Jude
 number: 26
 singer: The Beatles
-singer_name: Beatles
 styles: pop
 ---
 Hey Jude don't make it bad  

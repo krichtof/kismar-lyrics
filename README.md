@@ -27,7 +27,6 @@ layout: song
 title: Les uns contre les autres
 number: 47
 singer: Michel Berger
-singer_name: Berger
 styles: pop
 ---
 On dort les uns contre les autres  
@@ -38,7 +37,8 @@ Couplet suivant…
 
 - Chaque vers se termine par **deux espaces**, sinon le site public le colle au vers suivant. Les feuilles imprimées, elles, respectent les retours à la ligne dans tous les cas.
 - Une ligne vide sépare deux couplets.
-- `singer_name` sert au tri de la liste par interprète.
+- `singer` : le chanteur, écrit **exactement pareil** dans toutes ses chansons, sinon la page « Chanteurs » le compte deux fois.
+- Sur la page « Chanteurs », les chanteurs sont triés sur le **dernier mot** de `singer` (« Jacques Brel » à B, « The Beatles » à B, « Les Inconnus » à I). Pour une exception, ajouter `singer_sort` avec le nom de tri voulu (par exemple `singer_sort: Chant populaire` pour *Bellaciao*, ou `singer_sort: Le Forestier` pour Maxime Le Forestier). Il doit être identique dans toutes les chansons de ce chanteur.
 - `youtube` (facultatif) : identifiant d'une vidéo YouTube affichée sous les paroles.
 
 ### Clés propres au classeur
@@ -73,12 +73,15 @@ Supprimer son fichier, puis enlever ses feuilles du classeur. Son numéro n'est 
 - les chansons sans numéro ou avec un numéro invalide ;
 - les numéros en double ;
 - les valeurs invalides de `hidden` et `print_columns` ;
-- tout `published: false` restant (à remplacer par `hidden: true`).
+- tout `published: false` restant (à remplacer par `hidden: true`) ;
+- les chansons sans `singer`, et tout ancien `singer_name` restant ;
+- un même chanteur écrit de deux façons (casse ou accents différents), ou avec des `singer_sort` différents.
 
 Il affiche ensuite le prochain numéro libre. Il sort avec le code 1 s'il trouve une erreur.
 
 ## Le site public
 
+- La page **« Chansons »** liste les chansons par titre. La page **« Chanteurs »** les regroupe par chanteur : le nom du chanteur en intertitre, avec son nom de tri en évidence (« Jacques **Brel** »), puis ses chansons triées par titre.
 - Le numéro de chaque chanson apparaît dans les listes (par titre et par interprète) et en haut à droite de sa page.
 - Le champ **« n° »** du menu permet d'aller directement à une chanson. Il reste visible pendant qu'on fait défiler les paroles.
 - Les **URL courtes** `/47/` mènent à la chanson n° 47. Elles passent par la page `404.html` et le fichier `assets/js/numeros.js`, généré par Jekyll à partir des numéros : il n'y a aucune liste à tenir à la main.

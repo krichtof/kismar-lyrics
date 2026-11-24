@@ -29,10 +29,65 @@ layout: default
     {{ page.title }}
   </h1>
 
-    <ul class="post-list">
-      {% assign singer_songs = site.songs | where_exp: "song", "song.hidden != true" | sort: "singer_name" %}
-      {% for song in singer_songs %}
-        {% include song-list-item.html %}
-      {% endfor %}
-    </ul>
+  {%- comment -%}
+    Chansons publiques regroupées par chanteur. Les chanteurs sont triés sur leur
+    nom de tri : `singer_sort` s'il existe, sinon le dernier mot de `singer`
+    (« Jacques Brel » → Brel, « The Beatles » → Beatles).
+  {%- endcomment -%}
+  {%- assign visible = site.songs | where_exp: "song", "song.hidden != true" -%}
+  {%- assign groups = visible | group_by: "singer" -%}
+  {%- assign order = "" | split: "" -%}
+  {%- for group in groups -%}
+    {%- assign first_song = group.items | first -%}
+    {%- assign sort_name = first_song.singer_sort | default: "" | strip -%}
+    {%- if sort_name == "" -%}
+      {%- assign sort_name = group.name | split: " " | last -%}
+    {%- endif -%}
+    {%- capture entry -%}{{ sort_name | slugify: "latin" }}!{{ group.name | slugify: "latin" }}!{{ forloop.index0 }}{%- endcapture -%}
+    {%- assign order = order | push: entry -%}
+  {%- endfor -%}
+  {%- assign order = order | sort -%}
+
+  <div class="singer-groups">
+    {%- for entry in order -%}
+      {%- assign index = entry | split: "!" | last | plus: 0 -%}
+      {%- assign group = groups[index] -%}
+      {%- assign first_song = group.items | first -%}
+      {%- assign sort_name = first_song.singer_sort | default: "" | strip -%}
+
+      {%- comment -%} Tri des chansons du chanteur par titre. {%- endcomment -%}
+      {%- assign keyed = "" | split: "" -%}
+      {%- for song in group.items -%}
+        {%- capture key -%}{% include title-sort-key.html title=song.title %}!{{ forloop.index0 }}{%- endcapture -%}
+        {%- assign keyed = keyed | push: key -%}
+      {%- endfor -%}
+      {%- assign keyed = keyed | sort %}
+
+    <section class="singer-group">
+      <h2 class="singer-group__name">
+        {%- if sort_name != "" and group.name contains sort_name -%}
+          {%- capture strong_name -%}<strong>{{ sort_name }}</strong>{%- endcapture -%}
+          {{ group.name | replace_first: sort_name, strong_name }}
+        {%- else -%}
+          {%- assign words = group.name | split: " " -%}
+          {%- for word in words -%}
+            {%- if forloop.last -%}<strong>{{ word }}</strong>{%- else -%}{{ word }} {% endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </h2>
+      <ul class="singer-group__songs">
+        {%- for key in keyed -%}
+          {%- assign song_index = key | split: "!" | last | plus: 0 -%}
+          {%- assign song = group.items[song_index] %}
+        <li>
+          <a href="{{ song.url | relative_url }}" class="singer-group__song">
+            <span class="song-number">{{ song.number }}</span>
+            <span class="singer-group__title">{{ song.title }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
 </main>

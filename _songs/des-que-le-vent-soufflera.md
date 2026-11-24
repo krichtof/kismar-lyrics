@@ -3,7 +3,6 @@ layout: song
 title: Dès que le vent soufflera
 number: 20
 singer: Renaud
-singer_name: Renaud
 styles: chanson
 ---
 C'est pas l'homme qui prend la mer  

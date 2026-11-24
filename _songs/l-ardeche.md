@@ -3,7 +3,6 @@ layout: song
 title: L'ardeche  
 number: 4
 singer: Les ardechois  
-singer_name: Ardechois  
 styles: pop  
 ---  
 J’ai visité bien des grandes villes    

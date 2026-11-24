@@ -3,7 +3,6 @@ layout: song
 title: Cette année là
 number: 12
 singer: Claude Francois
-singer_name: Francois
 styles: pop
 ---
 Cette année-là  

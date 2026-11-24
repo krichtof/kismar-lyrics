@@ -3,7 +3,6 @@ layout: song
 title: La javanaise
 number: 31
 singer: Serge Gainsbourg
-singer_name: Gainsbourg
 styles: chanson
 ---
 J'avoue j'en ai bavé pas vous mon amour  

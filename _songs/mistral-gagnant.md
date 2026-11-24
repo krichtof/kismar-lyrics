@@ -3,7 +3,6 @@ layout: song
 title: Mistral Gagnant
 number: 36
 singer: Renaud
-singer_name: Renaud
 styles: chanson
 ---
 

@@ -3,7 +3,6 @@ layout: song
 title: La java bleue
 number: 29
 singer: Fréhel
-singer_name: Fréhel
 styles: musette
 ---
 C'est la java bleue,  

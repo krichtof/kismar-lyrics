@@ -1,0 +1,17 @@
+{%- comment -%}
+  Clé de tri d'un titre, même règle que la numérotation (voir README) :
+  article en début de titre retiré (le, la, les, l', un, une, des), en comparant
+  le titre avec ses accents (« Dès » n'est pas « des ») ; puis casse, accents
+  et apostrophes ignorés.
+  Usage : {% capture key %}{% include title-sort-key.html title=song.title %}{% endcapture %}
+{%- endcomment -%}
+{%- assign t = include.title | strip -%}
+{%- assign lower = t | downcase -%}
+{%- assign first = lower | split: " " | first -%}
+{%- assign two = lower | slice: 0, 2 -%}
+{%- if first == "le" or first == "la" or first == "les" or first == "un" or first == "une" or first == "des" -%}
+  {%- assign t = t | slice: first.size, t.size | strip -%}
+{%- elsif two == "l'" or two == "l’" -%}
+  {%- assign t = t | slice: 2, t.size | strip -%}
+{%- endif -%}
+{{- t | remove: "'" | remove: "’" | slugify: "latin" -}}

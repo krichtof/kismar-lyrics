@@ -3,7 +3,6 @@ layout: song
 title: Les champs-elysées
 number: 13
 singer: Joe Dassin
-singer_name: Dassin
 styles: chanson
 ---
 Je m'baladais sur l'avenue le cœur ouvert à l'inconnu  
