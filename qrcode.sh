@@ -9,7 +9,7 @@
 set -euo pipefail
 
 # --- Paramètres ---
-DOMAIN="${1:?Usage: $0 <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]}"
+DOMAIN="${1:?Usage: $0 <domaine>}"
 SSID="${2:-PIANO-KISMAR}"
 WIFI_PASS="${3:-je chante}"
 JEKYLL_PORT="${4:-4000}"
@@ -88,7 +88,6 @@ HTMLEOF
 
 echo
 echo "✓ QR codes générés dans : $OUTPUT_DIR"
-echo "  - wifi-qrcode.png   (image seule)"
 echo "  - url-qrcode.png    (image seule)"
 echo "  - page-site.html    (page à imprimer — accès au site)"
 echo
