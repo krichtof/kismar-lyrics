@@ -29,10 +29,23 @@ layout: default
     {{ page.title }}
   </h1>
 
+    {%- comment -%}
+      Tri par titre avec la même règle que la numérotation et l'index imprimé :
+      articles ignorés (le, la, les, l', un, une, des), ainsi que casse, accents
+      et apostrophes. Voir _includes/title-sort-key.html.
+    {%- endcomment -%}
+    {%- assign songs = site.songs | where_exp: "song", "song.hidden != true" -%}
+    {%- assign keyed = "" | split: "" -%}
+    {%- for song in songs -%}
+      {%- capture key -%}{% include title-sort-key.html title=song.title %}!{{ forloop.index0 }}{%- endcapture -%}
+      {%- assign keyed = keyed | push: key -%}
+    {%- endfor -%}
+    {%- assign keyed = keyed | sort %}
     <ul class="post-list">
-      {% assign songs = site.songs | where_exp: "song", "song.hidden != true" | sort: "title" %}
-      {% for song in songs %}
+      {%- for key in keyed -%}
+        {%- assign song_index = key | split: "!" | last | plus: 0 -%}
+        {%- assign song = songs[song_index] %}
         {% include song-list-item.html %}
-      {% endfor %}
+      {%- endfor %}
     </ul>
 </main>
