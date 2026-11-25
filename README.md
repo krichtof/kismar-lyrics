@@ -25,7 +25,7 @@ Chaque chanson est un fichier Markdown dans `_songs/`. Les paroles sont la seule
 ---
 layout: song
 title: Les uns contre les autres
-number: 47
+number: 48
 singer: Michel Berger
 styles: pop
 ---
