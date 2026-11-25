@@ -4,7 +4,6 @@ title: Un autre monde
 number: 5
 singer: Téléphone
 styles: chanson
-hidden: true
 ---
 Je rêvais d'Un autre monde  
 Où la terre serait ronde  

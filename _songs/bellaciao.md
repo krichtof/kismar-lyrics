@@ -4,6 +4,7 @@ title: Bellaciao
 number: 7
 singer: Chant populaire
 singer_sort: Chant populaire
+hidden: true
 styles: chanson
 ---
 Una mattinà mi sono svegliato,  
