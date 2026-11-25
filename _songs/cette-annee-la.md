@@ -22,18 +22,24 @@ Cette année-là
 Quelle joie d'être l'idole des jeunes  
 Pour des fans qui cassaient les fauteuils  
 Plus j'y pense et moins j'oublie  
+
 J'ai découvert mon premier, mon dernier amour  
 Le seul, le grand, l'unique et pour toujours le public  
+
 Cette année-là  
 Dans le ciel passait une musique  
 Un oiseau qu'on appelait Spoutnik  
 Quelle année, cette année-là  
+
 C'est là qu'on a dit adieu à Marilyn au coeur d'or  
 Tandis que West Side battait tous les records.  
+
 Cette année-là  
 Les guitares tiraient sur les violons  
 On croyait qu'une révolution  
 Arrivait cette année-là  
+
 C'était hier, mais aujourd'hui rien n'a changé  
 C'est le même métier qui ce soir recommence encore  
+
 C'était l'année soixante deux (4 fois)  
