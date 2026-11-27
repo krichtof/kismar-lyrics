@@ -4,6 +4,7 @@ title: Walk on the wild side
 number: 49
 singer: Lou Reed
 styles: pop
+lang: en
 ---
 Holly came from Miami, FLA  
 Hitch-hiked her way across the USA  

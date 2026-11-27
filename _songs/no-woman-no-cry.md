@@ -4,6 +4,7 @@ title: No woman no cry
 number: 39
 singer: Bob Marley
 styles: chanson
+lang: en
 ---
 No woman no cry  
 Cause I remember when we used to sit  

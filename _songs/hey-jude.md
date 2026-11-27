@@ -4,6 +4,7 @@ title: Hey Jude
 number: 26
 singer: The Beatles
 styles: pop
+lang: en
 ---
 Hey Jude don't make it bad  
 Take a sad song and make it better  

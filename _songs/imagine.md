@@ -4,6 +4,7 @@ title: Imagine
 number: 27
 singer: John Lennon
 styles: pop
+lang: en
 ---
 Imagine there's no heaven,  
 It's easy if you try,  
