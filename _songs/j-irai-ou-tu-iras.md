@@ -4,6 +4,7 @@ title: J'irai où tu iras
 number: 33
 singer: Celine Dion
 styles: pop
+hidden: true
 ---
 Chez moi les forêts se balancent et les toits grattent le ciel  
 Les eaux des torrents sont violence et les neiges sont éternelles  

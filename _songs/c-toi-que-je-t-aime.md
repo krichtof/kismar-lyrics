@@ -4,7 +4,6 @@ title: C'est toi que je t'aime
 number: 11
 singer: Les Inconnus
 styles: chanson, rock
-hidden: true
 ---
 Moi je squatte à Juvisy et toi tu crèches à Neuilly  
 Notre rencontre c'était fatal ça s'est passé dans les Halles  

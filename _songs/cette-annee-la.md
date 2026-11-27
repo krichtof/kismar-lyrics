@@ -4,6 +4,7 @@ title: Cette année là
 number: 12
 singer: Claude Francois
 styles: pop
+hidden: true
 ---
 Cette année-là  
 Je chantais pour la première fois  

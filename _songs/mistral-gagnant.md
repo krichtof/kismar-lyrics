@@ -4,6 +4,7 @@ title: Mistral Gagnant
 number: 36
 singer: Renaud
 styles: chanson
+hidden: true
 ---
 
 A m'asseoir sur un banc cinq minutes avec toi et regarder les gens tant qu'y en a  

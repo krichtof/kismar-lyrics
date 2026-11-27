@@ -4,6 +4,7 @@ title: La Montagne
 number: 38
 singer: Jean Ferrat
 styles: pop
+hidden: true
 ---
 Ils quittent un à un le pays  
 Pour s'en aller gagner leur vie  

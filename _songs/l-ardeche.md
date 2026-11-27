@@ -4,6 +4,7 @@ title: L'ardeche
 number: 4
 singer: Les ardechois  
 styles: pop  
+hidden: true
 ---  
 J’ai visité bien des grandes villes    
 J’ai vu Paris et sa banlieue  
