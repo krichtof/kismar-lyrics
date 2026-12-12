@@ -18,10 +18,11 @@ email: bonjour@monsieurrobi.com
 description: >- # this means to ignore newlines until "baseurl:"
   On chante, on boit, on s'marre chez Kismar !
 baseurl: "" # the subpath of your site, e.g. /blog
+url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
-# Soirée en cours : à changer pour chaque date, puis lancer ./qrcode.sh
-# (qui régénère CNAME, l'affiche A4 et la planche de flyers A7).
-url: "https://ines.kismar.net"
+# Soirée en cours, reprise par l'en-tête du site, /affiche/ et /flyers/.
+# Après un changement de domaine, lancer ./qrcode.sh (régénère CNAME et le QR code).
+domaine: ines.kismar.net
 accroche: "On chante, on boit, on s'marre"
 lieu: "chez Ines" # avec sa préposition : « chez Ines », « à l'Ô Dix Verres »…
 

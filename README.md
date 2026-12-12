@@ -139,12 +139,19 @@ Pour jouer dans un bar sans réseau, l'ordinateur du pianiste sert le site sur s
 La soirée en cours se règle dans `_config.yml` :
 
 ```yaml
-url: "https://ines.kismar.net"
+domaine: ines.kismar.net
 accroche: "On chante, on boit, on s'marre"
 lieu: "chez Ines" # avec sa préposition
 ```
 
-L'accroche et le lieu s'affichent en tête du site. Ensuite, `./qrcode.sh` (sans argument) régénère `CNAME` à partir de `url` et produit dans `~/kismar-qrcodes/` le QR code, l'affiche A4 (`page-site.html`) et une planche de 8 flyers A7 à découper (`flyers-a7.html`, à imprimer en A4 paysage à 100 %). Il a besoin de `qrencode` et `ruby`.
+L'accroche et le lieu s'affichent en tête du site et sur les supports à imprimer :
+
+- `/affiche/` : l'affiche A4 portrait ;
+- `/flyers/` : une planche de 8 flyers A7 à découper, à imprimer en A4 paysage à 100 %.
+
+Les autres textes de ces supports sont dans `_data/supports.yml`.
+
+Après un changement de **domaine**, lancer `./qrcode.sh` (sans argument, besoin de `qrencode` et `ruby`) : il régénère `CNAME` et le QR code `_includes/qrcode.svg`, à commiter tous les deux. Changer seulement le lieu ou l'accroche ne demande rien d'autre qu'un commit.
 
 ## Licences
 

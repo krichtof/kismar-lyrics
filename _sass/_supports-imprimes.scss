@@ -1,0 +1,140 @@
+// Pages /affiche/ et /flyers/ : supports imprimés de la soirée (noir et blanc).
+// Le format du papier (@page) est dans assets/css/affiche.scss et flyers.scss.
+// Toutes les tailles sont en mm et en pt pour une impression fidèle.
+
+@font-face {
+  font-family: "Kismar Fredoka";
+  src: url("../fonts/fredoka-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Kismar Fredoka";
+  src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+$fredoka: "Kismar Fredoka", "Trebuchet MS", sans-serif;
+$coupe: 0.2mm dashed #999;
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+}
+
+body { font-family: Arial, Helvetica, sans-serif; }
+
+// --- Un support (affiche ou flyer) ---
+
+.support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.support p { margin: 0; }
+
+.support__titre {
+  font-family: $fredoka;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.support__accroche,
+.support__lieu {
+  font-family: $fredoka;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #222;
+}
+
+.support__domaine { font-weight: bold; }
+
+.qrcode { display: block; }
+
+// --- Affiche : A4 portrait ---
+
+.affiche .support__titre { font-size: 40pt; margin-bottom: 4mm; }
+.affiche .support__accroche { font-size: 28pt; }
+.affiche .support__lieu { font-size: 28pt; margin-top: 2mm; }
+.affiche .support__note { font-size: 14pt; margin: 10mm 0 8mm; }
+.affiche .qrcode { width: 100mm; height: 100mm; border: 0.6mm solid #000; padding: 3mm; }
+.affiche .support__domaine { font-size: 28pt; margin-top: 8mm; }
+
+// --- Flyers : 8 vignettes A7 (74 × 105 mm) sur un A4 paysage ---
+
+.planche {
+  width: 297mm;
+  height: 210mm;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+// Traits de coupe entre les vignettes uniquement
+.planche .support { padding: 6mm; }
+.planche .support:not(:nth-child(4n)) { border-right: $coupe; }
+.planche .support:nth-child(-n+4) { border-bottom: $coupe; }
+
+.flyers .support__titre { font-size: 20pt; margin-bottom: 2mm; }
+.flyers .support__accroche { font-size: 10.5pt; }
+.flyers .support__lieu { font-size: 13pt; margin-top: 0.5mm; }
+.flyers .support__note { font-size: 7.5pt; margin: 3mm 0 1mm; }
+.flyers .qrcode { width: 45mm; height: 45mm; }
+.flyers .support__domaine { font-size: 11.5pt; margin-top: 1mm; }
+
+// --- À l'écran : la feuille posée sur un fond gris, avec le mode d'emploi ---
+
+@media print {
+  .consignes { display: none; }
+  .affiche .support { height: 266mm; }
+}
+
+@media screen {
+  body {
+    background: #ccc;
+    padding: 10mm 0;
+  }
+
+  .consignes {
+    max-width: 297mm;
+    margin: 0 auto 6mm;
+    padding: 0 5mm;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .consignes h1 {
+    font-size: 16pt;
+    margin: 0 0 2mm;
+  }
+
+  .consignes p { margin: 0; }
+
+  .planche,
+  .affiche .support {
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.3);
+  }
+
+  .affiche .consignes { max-width: 210mm; }
+
+  .affiche .support {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm;
+  }
+}
