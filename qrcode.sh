@@ -64,7 +64,7 @@ ${STYLE_COMMUN}
 <body>
   <h1>${TITRE}</h1>
   <h2>On chante, on boit, on s'marre</h2>
-  <h2>à l'Ô Dix Verres</h2>
+  <h2>chez Ines</h2>
   <p class="note">Scannez ce code pour accéder aux paroles.</p>
   <img src="data:image/png;base64,${URL_B64}" alt="QR Site">
   <div class="details">
