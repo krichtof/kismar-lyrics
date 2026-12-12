@@ -134,9 +134,19 @@ Pour jouer dans un bar sans réseau, l'ordinateur du pianiste sert le site sur s
 
 `arreter-kismar.sh` coupe Jekyll, retire la redirection de port et coupe le hotspot.
 
-`qrcode.sh <domaine>` génère seulement le QR code et la page à imprimer qui mènent au site en ligne (`https://<domaine>`), sans hotspot.
+## Nouvelle date
+
+La soirée en cours se règle dans `_config.yml` :
+
+```yaml
+url: "https://ines.kismar.net"
+accroche: "On chante, on boit, on s'marre"
+lieu: "chez Ines" # avec sa préposition
+```
+
+L'accroche et le lieu s'affichent en tête du site. Ensuite, `./qrcode.sh` (sans argument) régénère `CNAME` à partir de `url` et produit dans `~/kismar-qrcodes/` le QR code, l'affiche A4 (`page-site.html`) et une planche de 8 flyers A7 à découper (`flyers-a7.html`, à imprimer en A4 paysage à 100 %). Il a besoin de `qrencode` et `ruby`.
 
 ## Licences
 
 - Thème Hitchens : licence MIT (`LICENSE.txt`).
-- Polices EB Garamond et Fira Sans : SIL Open Font License (`assets/fonts/OFL.txt`, `assets/fonts/OFL-FiraSans.txt`).
+- Polices EB Garamond, Fira Sans et Fredoka : SIL Open Font License (`assets/fonts/OFL.txt`, `assets/fonts/OFL-FiraSans.txt`, `assets/fonts/OFL-Fredoka.txt`).
