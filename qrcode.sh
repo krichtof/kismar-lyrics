@@ -4,7 +4,7 @@
 # à imprimer pour y accéder, dans ~/kismar-qrcodes/. Ne lance ni hotspot ni Jekyll.
 #
 # Usage : ./qrcode.sh <domaine>
-# Exemple : ./qrcode.sh odixverres.kismar.net
+# Exemple : ./qrcode.sh ines.kismar.net
 
 set -euo pipefail
 

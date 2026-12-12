@@ -6,7 +6,7 @@ Site des paroles du **Piano Kismar**, spectacle participatif de piano-chant dans
 - Le **pianiste** joue avec un **classeur A4** de feuilles imprimées depuis la page `/imprimer/`, sur lesquelles il note les accords au stylo.
 - Chaque chanson a un **numéro fixe** : le public annonce « la 47 ! », et tout le monde la trouve tout de suite.
 
-Le site est construit avec [Jekyll](https://jekyllrb.com) et hébergé sur GitHub Pages (`odixverres.kismar.net`). Le thème de départ est [Hitchens](https://github.com/patdryburgh/hitchens).
+Le site est construit avec [Jekyll](https://jekyllrb.com) et hébergé sur GitHub Pages (`ines.kismar.net`). Le thème de départ est [Hitchens](https://github.com/patdryburgh/hitchens).
 
 ## Travailler en local
 
@@ -123,7 +123,7 @@ Pour jouer dans un bar sans réseau, l'ordinateur du pianiste sert le site sur s
 ```sh
 ./lancer-kismar.sh <sous-domaine> [ssid] [mot-de-passe] [port-jekyll] [dossier-jekyll]
 # exemple :
-./lancer-kismar.sh odixverres.kismar.net PIANO-KISMAR untruclong123 4000 .
+./lancer-kismar.sh ines.kismar.net PIANO-KISMAR untruclong123 4000 .
 ```
 
 `lancer-kismar.sh` lance le hotspot Wi-Fi, configure le DNS local (le domaine pointe vers l'ordinateur), démarre Jekyll, redirige le port 80 vers Jekyll et génère les QR codes dans `~/kismar-qrcodes/`. Il demande le mot de passe `sudo` (DNS et redirection de port) et a besoin de `nmcli`, `qrencode`, `bundle` et `iptables`.

@@ -16,7 +16,7 @@
 title: Le Piano Kismar
 email: bonjour@monsieurrobi.com
 description: >- # this means to ignore newlines until "baseurl:"
-  On chante, on boit, on s'marre à l'Ô Dix Verres !
+  On chante, on boit, on s'marre chez Kismar !
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 icon: /assets/images/icon-512.png
