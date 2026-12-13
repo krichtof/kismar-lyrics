@@ -336,7 +336,7 @@ html:not(.js) .barre {
   --c: var(--rouge);
   --sur: var(--sur-rouge);
   display: block;
-  width: 3rem;
+  width: 2.5rem;
   height: auto;
   overflow: visible;
 }
@@ -347,7 +347,7 @@ html:not(.js) .barre {
 
 .note__numero {
   fill: var(--sur);
-  font: 600 16.5px "Fredoka", system-ui, sans-serif;
+  font: 600 18px "Fredoka", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -356,7 +356,7 @@ html:not(.js) .barre {
 .note--3 { --c: var(--vert); --sur: var(--sur-vert); }
 
 .note--grand {
-  width: 4.75rem;
+  width: 3.75rem;
 }
 
 .chanson__note,
@@ -381,7 +381,7 @@ html:not(.js) .barre {
 
 .liste a {
   display: grid;
-  grid-template-columns: 3.5rem 1fr;
+  grid-template-columns: 3rem 1fr;
   column-gap: 0.75rem;
   align-items: center;
   min-height: 3.75rem;
@@ -509,7 +509,7 @@ html:not(.js) .taille {
 
 .etapes li {
   display: grid;
-  grid-template-columns: 4.75rem 1fr;
+  grid-template-columns: 3.75rem 1fr;
   gap: 1rem;
   align-items: start;
   margin-bottom: 1.5rem;
