@@ -22,9 +22,9 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Soirée en cours, reprise par l'en-tête du site, /affiche/ et /flyers/.
 # Après un changement de domaine, lancer ./qrcode.sh (régénère CNAME et le QR code).
-domaine: ines.kismar.net
+domaine: affoleuse.kismar.net
 accroche: "On chante, on boit, on s'marre"
-lieu: "chez Ines" # avec sa préposition : « chez Ines », « à l'Ô Dix Verres »…
+lieu: "chez l'Affoleuse" # avec sa préposition : « chez Ines », « à l'Ô Dix Verres »…
 
 icon: /assets/images/icon-512.png
 twitter_username: patdryburgh
