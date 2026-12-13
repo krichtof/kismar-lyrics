@@ -458,6 +458,91 @@ html:not(.js) .barre {
   padding-bottom: 0.3rem;
 }
 
+/* --- Page d'une chanson ---
+   Les paroles : fond uni, texte très contrasté, grande taille, aucune décoration. */
+
+.chanson__tete {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.chanson__titre {
+  margin: 0;
+  font: 600 clamp(1.75rem, 7vw, 2.5rem)/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+.chanson__interprete {
+  margin: 0.3rem 0 0;
+  font: 500 1.125rem/1.3 "Fredoka", system-ui, sans-serif;
+  color: var(--encre-douce);
+}
+
+.taille {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+html:not(.js) .taille {
+  display: none;
+}
+
+.taille button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--encre);
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.taille button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.taille__petit { font-size: 0.875rem; }
+.taille__grand { font-size: 1.25rem; }
+
+/* Taille des paroles : 6 paliers, 21 px par défaut */
+.paroles { font-size: 1.3125rem; }
+[data-taille="0"] .paroles { font-size: 1.0625rem; }
+[data-taille="1"] .paroles { font-size: 1.1875rem; }
+[data-taille="2"] .paroles { font-size: 1.3125rem; }
+[data-taille="3"] .paroles { font-size: 1.5rem; }
+[data-taille="4"] .paroles { font-size: 1.75rem; }
+[data-taille="5"] .paroles { font-size: 2rem; }
+
+.paroles {
+  line-height: 1.5;
+}
+
+.paroles p {
+  margin: 0 0 1em;
+}
+
+/* Un vers trop long passe à la ligne avec un retrait */
+.vers {
+  display: block;
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+
+.retour {
+  margin: 2rem 0 0;
+  font: 500 1.0625rem/1.4 "Fredoka", system-ui, sans-serif;
+}
+
 /* --- Pied de page --- */
 
 .pied {

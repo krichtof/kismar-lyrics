@@ -15,4 +15,11 @@ theme:
   vers_sombre: Passer en thème sombre
   vers_clair: Passer en thème clair
 
+chanson:
+  numero: "Chanson n°"    # texte masqué, lu avant le numéro
+  taille: Taille des paroles
+  reduire: Réduire les paroles
+  agrandir: Agrandir les paroles
+  retour: Toutes les chansons
+
 pied: Ce site ne dépose aucun cookie et ne te suit pas.

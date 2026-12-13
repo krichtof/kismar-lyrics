@@ -1,29 +1,34 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Page d'une chanson : la note du numéro, le titre, l'interprète, les boutons
+  de taille et les paroles. Chaque vers est enveloppé dans un <span class="vers">,
+  pour qu'un vers trop long passe à la ligne avec un retrait (voir site.css).
+  Aucune décoration autour des paroles.
+{%- endcomment -%}
+{%- assign txt = site.data.interface.chanson -%}
+{%- capture paroles -%}
+  {{ content | replace: "<p>", '<p><span class="vers">' | replace: "</p>", "</span></p>" | replace: "<br />", '</span><span class="vers">' }}
+{%- endcapture -%}
 
+<article class="chanson"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
+  <header class="chanson__tete">
+    <p class="chanson__note" lang="fr"><span class="visuellement-cache">{{ txt.numero }} {{ page.number }}</span>{% include note.html n=page.number grand=true %}</p>
+    <div>
+      <h1 class="chanson__titre">{{ page.title }}</h1>
+      <p class="chanson__interprete">{{ page.singer }}</p>
+    </div>
+  </header>
 
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-
-  {% if page.number %}
-    <p class="song-badge">n° <strong>{{ page.number }}</strong></p>
-  {% endif %}
-
-  {% if page.title != "" %}
-    <h1 class="post-title divided p-name" itemprop="name headline">
-      {{ page.title }} <span class="singer">par {{ page.singer }}</span>
-    </h1>
-  {% endif %}
-
-  <div class="post-content e-content" itemprop="articleBody">
-    {{ content }}
+  <div class="taille" role="group" aria-label="{{ txt.taille }}" lang="fr">
+    <button type="button" data-pas="-1" aria-label="{{ txt.reduire }}"><span aria-hidden="true" class="taille__petit">A−</span></button>
+    <button type="button" data-pas="1" aria-label="{{ txt.agrandir }}"><span aria-hidden="true" class="taille__grand">A+</span></button>
   </div>
 
-
-  <div class="post-meta">
-    {% if page.singer %}
-      <div itemprop="author">{{ page.singer }}</div>
-    {% endif %}
+  <div class="paroles">
+    {{ paroles }}
   </div>
 
+  <p class="retour" lang="fr"><a href="{{ '/' | relative_url }}">{{ txt.retour }}</a></p>
 </article>
