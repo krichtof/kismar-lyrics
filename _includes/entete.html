@@ -1,0 +1,29 @@
+{%- comment -%}
+  En-tête de toutes les pages publiques : guirlande, nom du site, menu, clavier.
+  L'accueil a un en-tête plus grand, avec l'accroche et le lieu de la soirée.
+{%- endcomment -%}
+{%- assign accueil = false -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign accueil = true -%}{%- endif -%}
+{%- assign url_courante = page.url | remove: ".html" -%}
+<header class="entete">
+  {% include guirlande.html %}
+
+  <div class="colonne">
+    {%- if accueil %}
+    <h1 class="nom nom--grand"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+    <p class="accroche">{{ site.accroche }} {{ site.lieu }}</p>
+    {%- else %}
+    <p class="nom"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
+    {%- endif %}
+
+    <nav class="menu" aria-label="{{ site.data.interface.menu }}">
+      <ul>
+        {%- for item in site.data.menu %}
+        <li><a href="{{ item.url | relative_url }}"{% if url_courante == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+
+  {% include clavier.html grand=accueil %}
+</header>

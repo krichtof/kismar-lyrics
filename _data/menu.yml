@@ -1,5 +1,6 @@
+# Menu principal, dans l'en-tête de toutes les pages publiques.
 - title: Chansons
   url: /
 
-- title: Chanteurs
+- title: Interprètes
   url: /singers

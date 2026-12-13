@@ -1,25 +1,50 @@
 <!DOCTYPE html>
-<html translate="no" lang="{{ page.lang | default: site.lang | default: "en" }}">
-  <head>
-    
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>{{ site.title }}{% if page.title and page.title != "" %} &mdash; {{ page.title }}{% endif %}</title>
+<html translate="no" lang="{{ page.lang | default: site.lang | default: 'fr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}{% if page.title and page.title != "" %} — {{ page.title }}{% endif %}</title>
+  {%- if site.description %}
+  <meta name="description" content="{{ site.description | escape }}">
+  {%- endif %}
 
-    {% if site.description %}<meta name="description" content="{{ site.description }}">{% endif %}  
+  {%- comment -%}
+    Avant tout affichage : signale que JavaScript est là, et applique le thème
+    et la taille des paroles retenus, pour éviter un flash du mauvais thème.
+  {%- endcomment %}
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("kismar-theme");
+        var z = localStorage.getItem("kismar-taille");
+        if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        if (z) d.setAttribute("data-taille", z);
+      } catch (e) {}
+    })();
+  </script>
 
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | absolute_url }}?{{ site.time | date: '%s%N' }}">
+  <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/fredoka-latin-600-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?{{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ site.icon | relative_url }}">
+</head>
+<body>
 
-    <link rel="apple-touch-icon" href="{{ site.icon }}">
+<a class="evitement" href="#contenu">{{ site.data.interface.evitement }}</a>
 
-  </head>
-  <body>
+{% include entete.html %}
+{% include barre.html %}
 
-    {{ content }}
+<main id="contenu" class="colonne">
+{{ content }}
+</main>
 
-    {% include menu.html %}
+{% include pied.html %}
 
-  </body>
+<script src="{{ '/assets/js/numeros.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
 </html>

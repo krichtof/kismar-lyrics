@@ -1,0 +1,17 @@
+{%- comment -%}
+  Guirlande de fanions : un feston de cinq fanions, répété sur toute la largeur.
+  Les couleurs viennent des variables CSS du thème.
+{%- endcomment -%}
+<svg class="guirlande" aria-hidden="true" focusable="false" width="100%" height="48">
+  <defs>
+    <pattern id="feston" width="210" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0,6 Q105,26 210,6" fill="none" style="stroke: var(--cordon)" stroke-width="1.5"/>
+      <polygon points="6,9.6 36,9.6 21,37.6" style="fill: var(--rouge)"/>
+      <polygon points="48,14.4 78,14.4 63,42.4" style="fill: var(--jaune)"/>
+      <polygon points="90,16 120,16 105,44" style="fill: var(--bleu)"/>
+      <polygon points="132,14.4 162,14.4 147,42.4" style="fill: var(--vert)"/>
+      <polygon points="174,9.6 204,9.6 189,37.6" style="fill: var(--rouge)"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="48" fill="url(#feston)"/>
+</svg>

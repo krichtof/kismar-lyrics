@@ -1,1 +1,394 @@
-/* Feuille du site public : remplie à l’étape 1 (socle). */
+/* Le Piano Kismar — feuille du site public, en CSS pur.
+   Bal populaire et piano autour des paroles, lisibilité avant tout pour les paroles.
+   Voir brief.md (sections 1 et 2). Les couleurs sont des variables, définies par thème. */
+
+/* --- Polices --- */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* --- Couleurs : thème clair (encre bleu nuit sur papier blanc) --- */
+
+:root {
+  color-scheme: light;
+  --fond: #ffffff;
+  --fond-barre: rgb(255 255 255 / 0.94);
+  --encre: #1b2147;
+  --encre-douce: #4a5175;
+  --trait: #dfe2ec;
+  --cordon: #8a8fa8;
+  --rouge: #c8261c;
+  --jaune: #f5b800;
+  --bleu: #2459c9;
+  --vert: #17773f;
+  --sur-rouge: #ffffff;
+  --sur-jaune: #1b2147;
+  --sur-bleu: #ffffff;
+  --sur-vert: #ffffff;
+  --focus: #2459c9;
+  --touche-blanche: #ffffff;
+  --touche-noire: #1b2147;
+  --touche-trait: #1b2147;
+  --sur-touche: #1b2147;
+  --lune: inline;
+  --soleil: none;
+}
+
+/* --- Thème sombre (nuit de bal, guirlandes allumées) ---
+   Deux blocs identiques : l'un suit le téléphone, l'autre le bouton. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fond: #141833;
+    --fond-barre: rgb(20 24 51 / 0.94);
+    --encre: #f3f1ea;
+    --encre-douce: #b9bdd6;
+    --trait: #2c3258;
+    --cordon: #5a6088;
+    --rouge: #ff7a6b;
+    --jaune: #ffd23f;
+    --bleu: #82adff;
+    --vert: #5ed38f;
+    --sur-rouge: #141833;
+    --sur-jaune: #141833;
+    --sur-bleu: #141833;
+    --sur-vert: #141833;
+    --focus: #ffd23f;
+    --touche-blanche: #f3f1ea;
+    --touche-noire: #141833;
+    --touche-trait: #8a8fa8;
+    --sur-touche: #141833;
+    --lune: none;
+    --soleil: inline;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #141833;
+  --fond-barre: rgb(20 24 51 / 0.94);
+  --encre: #f3f1ea;
+  --encre-douce: #b9bdd6;
+  --trait: #2c3258;
+  --cordon: #5a6088;
+  --rouge: #ff7a6b;
+  --jaune: #ffd23f;
+  --bleu: #82adff;
+  --vert: #5ed38f;
+  --sur-rouge: #141833;
+  --sur-jaune: #141833;
+  --sur-bleu: #141833;
+  --sur-vert: #141833;
+  --focus: #ffd23f;
+  --touche-blanche: #f3f1ea;
+  --touche-noire: #141833;
+  --touche-trait: #8a8fa8;
+  --sur-touche: #141833;
+  --lune: none;
+  --soleil: inline;
+}
+
+/* --- Base --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1.0625rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.colonne {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--encre);
+  color: var(--fond);
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+/* --- En-tête : guirlande, nom, accroche, menu --- */
+
+.guirlande {
+  display: block;
+}
+
+.nom {
+  margin: 0.75rem 0 0;
+  font: 600 1.375rem/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+.nom a {
+  text-decoration: none;
+}
+
+.nom--grand {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 12vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.accroche {
+  margin: 0.6rem 0 0;
+  font: 500 1.25rem/1.3 "Fredoka", system-ui, sans-serif;
+  color: var(--encre-douce);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.6rem 0 0.4rem;
+  border-bottom: 3px solid transparent;
+  font: 500 1rem/1.4 "Fredoka", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.menu a[aria-current="page"] {
+  border-bottom-color: var(--rouge);
+}
+
+/* --- Clavier : socle de l'en-tête, juste au-dessus de la barre --- */
+
+/* Sur téléphone, le clavier va d'un bord à l'autre. Sur grand écran, il s'arrête
+   à la largeur de la colonne, sur un nombre entier d'octaves :
+   7 octaves de 84 px sur les pages compactes, 5 octaves de 119 px sur l'accueil. */
+.clavier {
+  display: block;
+  max-width: 588px;
+  margin: 0.75rem auto 0;
+  border-top: 3px solid var(--rouge);
+  border-bottom: 1px solid var(--touche-trait);
+}
+
+.clavier--grand {
+  max-width: 595px;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .clavier {
+    border-inline: 1px solid var(--touche-trait);
+  }
+}
+
+/* --- Barre collante : « Aller au n° » et thème --- */
+
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fond-barre);
+  border-bottom: 1px solid var(--trait);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+html:not(.js) .barre {
+  display: none;
+}
+
+.barre__dedans {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.aller {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aller label {
+  font: 500 1.0625rem/1.2 "Fredoka", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.aller input {
+  width: 4.5ch;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.4rem;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--fond);
+  color: var(--encre);
+  font: 700 1.375rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
+  text-align: center;
+}
+
+.aller button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--encre);
+  color: var(--fond);
+  font: 600 1.0625rem/1 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
+  border: 2px solid var(--trait);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.icone {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.icone--lune {
+  display: var(--lune);
+}
+
+.icone--soleil {
+  display: var(--soleil);
+}
+
+.aller__message {
+  margin-block: 0;
+  padding-bottom: 0.5rem;
+  color: var(--rouge);
+  font-weight: 700;
+}
+
+.aller__message:empty {
+  display: none;
+}
+
+/* --- Numéro de chanson : une note de musique ---
+   Noire, croche ou double croche selon le numéro (voir _includes/note.html).
+   La couleur dépend du numéro : la 47 a la même note et la même couleur partout. */
+
+.note {
+  --c: var(--rouge);
+  --sur: var(--sur-rouge);
+  display: block;
+  width: 2.5rem;
+  height: auto;
+  overflow: visible;
+}
+
+.note__forme {
+  fill: var(--c);
+}
+
+.note__numero {
+  fill: var(--sur);
+  font: 600 18px "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.note--1 { --c: var(--jaune); --sur: var(--sur-jaune); }
+.note--2 { --c: var(--bleu); --sur: var(--sur-bleu); }
+.note--3 { --c: var(--vert); --sur: var(--sur-vert); }
+
+.note--grand {
+  width: 3.75rem;
+}
+
+.chanson__note,
+.liste__note,
+.etapes__note {
+  margin: 0;
+}
+
+
+
+/* --- Pied de page --- */
+
+.pied {
+  margin-top: 3rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 1px solid var(--trait);
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+.pied p {
+  margin-block: 0;
+}

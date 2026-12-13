@@ -2,13 +2,8 @@
 layout: default
 ---
 
-{% if site.data.menu %}
-  {% include menu.html goto=true %}
-{% else %}
-  {% include back-link.html %}
-{% endif %}
 
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting" id="main" role="article" aria-label="Content">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   {% if page.number %}
     <p class="song-badge">n° <strong>{{ page.number }}</strong></p>

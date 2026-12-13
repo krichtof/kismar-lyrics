@@ -1,0 +1,18 @@
+# Textes de l'interface du site public.
+# Typographie française : espace fine insécable avant : ; ! ? » et après «, apostrophe ’.
+
+evitement: Aller au contenu
+menu: Menu principal
+
+aller:
+  libelle: "Aller au n°"
+  bouton: Aller
+  vide: Tape un numéro de chanson.
+  chiffres: Tape un numéro avec des chiffres uniquement.
+  inconnu: "Il n’y a pas de chanson n° {n}."   # {n} est remplacé par le numéro tapé
+
+theme:
+  vers_sombre: Passer en thème sombre
+  vers_clair: Passer en thème clair
+
+pied: Ce site ne dépose aucun cookie et ne te suit pas.

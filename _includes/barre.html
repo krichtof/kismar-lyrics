@@ -1,0 +1,26 @@
+{%- comment -%}
+  Barre collée en haut de l'écran : « Aller au n° » et bouton de thème.
+  Elle n'existe qu'avec JavaScript (masquée en CSS sinon). Les messages
+  affichés par assets/js/site.js viennent de _data/interface.yml.
+{%- endcomment -%}
+{%- assign txt = site.data.interface -%}
+<div class="barre">
+  <div class="colonne barre__dedans">
+    <form class="aller" novalidate
+          data-vide="{{ txt.aller.vide | escape }}"
+          data-chiffres="{{ txt.aller.chiffres | escape }}"
+          data-inconnu="{{ txt.aller.inconnu | escape }}">
+      <label for="aller-n">{{ txt.aller.libelle }}</label>
+      <input id="aller-n" name="n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="go">
+      <button type="submit">{{ txt.aller.bouton }}</button>
+    </form>
+    <button type="button" class="theme"
+            data-vers-sombre="{{ txt.theme.vers_sombre | escape }}"
+            data-vers-clair="{{ txt.theme.vers_clair | escape }}"
+            aria-label="{{ txt.theme.vers_sombre | escape }}">
+      <svg class="icone icone--lune" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="icone icone--soleil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="colonne aller__message" role="status" aria-live="polite"></p>
+</div>

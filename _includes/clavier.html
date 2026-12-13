@@ -1,0 +1,26 @@
+{%- comment -%}
+  Clavier de piano : une octave (7 touches blanches, touches noires groupées
+  par 2 et par 3), répétée sur toute la largeur. Plus haut sur l'accueil (grand=true).
+  Le filet rouge du haut (en CSS) rappelle le feutre posé au-dessus des touches.
+{%- endcomment -%}
+{%- if include.grand -%}
+  {%- assign echelle = "1.7 1.4" -%}{%- assign hauteur = 42 -%}
+{%- else -%}
+  {%- assign echelle = "1.2 0.8" -%}{%- assign hauteur = 24 -%}
+{%- endif -%}
+<svg class="clavier{% if include.grand %} clavier--grand{% endif %}" aria-hidden="true" focusable="false" width="100%" height="{{ hauteur }}">
+  <defs>
+    <pattern id="octave" width="70" height="30" patternUnits="userSpaceOnUse" patternTransform="scale({{ echelle }})">
+      <rect width="70" height="30" style="fill: var(--touche-blanche)"/>
+      <path d="M0.5,0V30M10.5,0V30M20.5,0V30M30.5,0V30M40.5,0V30M50.5,0V30M60.5,0V30" style="stroke: var(--touche-trait)" stroke-width="1"/>
+      <g style="fill: var(--touche-noire)">
+        <rect x="7" width="7" height="18"/>
+        <rect x="17" width="7" height="18"/>
+        <rect x="37" width="7" height="18"/>
+        <rect x="47" width="7" height="18"/>
+        <rect x="57" width="7" height="18"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="{{ hauteur }}" fill="url(#octave)"/>
+</svg>

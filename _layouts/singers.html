@@ -2,28 +2,6 @@
 layout: default
 ---
 
-{% if site.data.menu and site.paginate and site.paginate_path and paginator.page > 1 %}
-  {% include menu.html goto=true %}
-{% elsif site.paginate and site.paginate_path and paginator.page > 1 %}
-  {% include back-link.html %}
-{% else %}
-  {% include menu.html goto=true %}
-  <header class="site-masthead">
-    {% if site.title %}
-      <h1>
-        {{ site.title }}
-      </h1>
-    {% endif %}
-    {% if site.title %}
-      <h2>
-        {{ site.accroche }} {{ site.lieu }}
-      </h2>
-    {% endif %}
-    <a href="#main" class="scroll-cue" aria-label="Voir les chanteurs">↓</a>
-  </header>
-{% endif %}
-
-<main class="home" id="main" role="main" aria-label="Content">
 
   <h1 class="content-title divided">
     {{ page.title }}
@@ -90,4 +68,3 @@ layout: default
     </section>
     {%- endfor %}
   </div>
-</main>
