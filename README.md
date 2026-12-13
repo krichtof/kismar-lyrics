@@ -6,7 +6,7 @@ Site des paroles du **Piano Kismar**, spectacle participatif de piano-chant dans
 - Le **pianiste** joue avec un **classeur A4** de feuilles imprimées depuis la page `/imprimer/`, sur lesquelles il note les accords au stylo.
 - Chaque chanson a un **numéro fixe** : le public annonce « la 47 ! », et tout le monde la trouve tout de suite.
 
-Le site est construit avec [Jekyll](https://jekyllrb.com) et hébergé sur GitHub Pages (`ines.kismar.net`). Le thème de départ est [Hitchens](https://github.com/patdryburgh/hitchens).
+Le site est construit avec [Jekyll](https://jekyllrb.com) et hébergé sur GitHub Pages, sur un domaine propre à chaque date (voir « Nouvelle date »). Son thème est fait sur mesure (voir « Le thème »).
 
 ## Travailler en local
 
@@ -37,9 +37,9 @@ Couplet suivant…
 
 - Chaque vers se termine par **deux espaces**, sinon le site public le colle au vers suivant. Les feuilles imprimées, elles, respectent les retours à la ligne dans tous les cas.
 - Une ligne vide sépare deux couplets.
-- `singer` : le chanteur, écrit **exactement pareil** dans toutes ses chansons, sinon la page « Chanteurs » le compte deux fois.
-- Sur la page « Chanteurs », les chanteurs sont triés sur le **dernier mot** de `singer` (« Jacques Brel » à B, « The Beatles » à B, « Les Inconnus » à I). Pour une exception, ajouter `singer_sort` avec le nom de tri voulu (par exemple `singer_sort: Chant populaire` pour *Bellaciao*, ou `singer_sort: Le Forestier` pour Maxime Le Forestier). Il doit être identique dans toutes les chansons de ce chanteur.
-- `youtube` (facultatif) : identifiant d'une vidéo YouTube affichée sous les paroles.
+- `singer` : l'interprète, écrit **exactement pareil** dans toutes ses chansons, sinon la page « Interprètes » le compte deux fois.
+- Sur la page « Interprètes », les interprètes sont triés sur le **dernier mot** de `singer` (« Jacques Brel » à B, « The Beatles » à B, « Les Inconnus » à I). Pour une exception, ajouter `singer_sort` avec le nom de tri voulu (par exemple `singer_sort: Chant populaire` pour *Bellaciao*, ou `singer_sort: Le Forestier` pour Maxime Le Forestier). Il doit être identique dans toutes les chansons de cet interprète.
+- `lang: en` pour une chanson en anglais : la langue est indiquée sur ses paroles, pour les lecteurs d'écran.
 
 ### Clés propres au classeur
 
@@ -81,10 +81,37 @@ Il affiche ensuite le prochain numéro libre. Il sort avec le code 1 s'il trouve
 
 ## Le site public
 
-- La page **« Chansons »** liste les chansons par titre. La page **« Chanteurs »** les regroupe par chanteur : le nom du chanteur en intertitre, avec son nom de tri en évidence (« Jacques **Brel** »), puis ses chansons triées par titre.
-- Le numéro de chaque chanson apparaît dans les listes (par titre et par interprète) et en haut à droite de sa page.
-- Le champ **« n° »** du menu permet d'aller directement à une chanson. Il reste visible pendant qu'on fait défiler les paroles.
-- Les **URL courtes** `/47/` mènent à la chanson n° 47. Elles passent par la page `404.html` et le fichier `assets/js/numeros.js`, généré par Jekyll à partir des numéros : il n'y a aucune liste à tenir à la main.
+Le site sert au public uniquement, souvent sur un téléphone partagé à deux, dans un bar en soirée. Il tutoie le public.
+
+- **Chansons** (`/`) : toutes les chansons, triées par titre. **Interprètes** (`/singers`) : les chansons regroupées par interprète, avec le nom de tri en évidence (« Jacques **Brel** »). **Comment ça marche** (`/comment-ca-marche/`) : les trois étapes pour participer.
+- Le numéro de chaque chanson est une **note de musique** colorée, dans les listes et en tête de sa page.
+- La barre **« Aller au n° »**, collée en haut de l'écran, mène directement à une chanson. Elle contient aussi le bouton **clair/sombre** : par défaut, le site suit le réglage du téléphone.
+- Sur la page d'une chanson, les boutons **A− / A+** règlent la taille des paroles (retenue pour toutes les chansons), et **l'écran reste allumé** tant que la chanson est affichée.
+- Les **URL courtes** `/47/` mènent à la chanson n° 47. Elles passent par la page `404.html` et le fichier `assets/js/numeros.js`, généré par Jekyll à partir des numéros : il n'y a aucune liste à tenir à la main. Une adresse inconnue affiche la page **« Fausse note ! »**.
+- Sans JavaScript, les listes, les chansons et « Comment ça marche » fonctionnent ; seules la barre et les boutons A− / A+ disparaissent.
+- **Zéro cookie, zéro traceur**, et aucune ressource externe : le site fonctionne aussi hors ligne sur le hotspot. Seuls le thème et la taille des paroles choisis sont retenus dans le navigateur (`localStorage`), sans rien envoyer.
+
+## Le thème
+
+Fait sur mesure, sur le principe « bal populaire, piano, et tout pour la lisibilité » : une guirlande de fanions et un clavier de piano dans l'en-tête, les numéros en notes de musique, et des paroles sans aucune décoration. Le détail des choix est dans `brief.md`.
+
+| Où | Quoi |
+|---|---|
+| `_layouts/default.html` | Gabarit commun : en-tête, barre, pied de page, scripts |
+| `_layouts/home.html`, `singers.html`, `song.html`, `page.html` | Liste par titre, liste par interprète, page d'une chanson, page de texte |
+| `_includes/entete.html`, `guirlande.html`, `clavier.html`, `barre.html`, `pied.html` | Les morceaux du gabarit commun |
+| `_includes/note.html` | Le numéro en note de musique |
+| `_includes/song-list-item.html` | Une chanson dans une liste |
+| `assets/css/site.css` | La feuille du site, en CSS pur |
+| `assets/js/site.js` | Thème, « Aller au n° », taille des paroles, écran allumé |
+
+**Les textes** de l'interface (menu, barre, messages, pied de page, « Fausse note ! ») sont dans `_data/interface.yml` et `_data/menu.yml`, ceux de « Comment ça marche » dans `comment-ca-marche.md`. Aucun texte n'est écrit dans les gabarits. Respecter la typographie française : espace fine insécable avant `: ; ! ?` et `»`, après `«`, et apostrophe `’`.
+
+**Les couleurs** sont des variables CSS en tête de `site.css`, définies une fois pour le thème clair et une fois pour le thème sombre : fond, encre (bleu nuit), encre douce, filets, et les quatre couleurs de fanions (rouge, jaune, bleu, vert).
+
+**Les notes** : la couleur dépend du numéro modulo 4, la valeur (noire, croche, double croche) du numéro modulo 3. Une chanson a donc toujours la même note. À partir de 100 chansons, il faudra élargir un peu la tête des notes dans `note.html`.
+
+**Les polices**, hébergées dans `assets/fonts/` : **Fredoka** pour les titres et les numéros, **Atkinson Hyperlegible** pour les paroles et les listes.
 
 ## Le classeur du pianiste
 
@@ -155,5 +182,6 @@ Après un changement de **domaine**, lancer `./qrcode.sh` (sans argument, besoin
 
 ## Licences
 
-- Thème Hitchens : licence MIT (`LICENSE.txt`).
-- Polices EB Garamond, Fira Sans et Fredoka : SIL Open Font License (`assets/fonts/OFL.txt`, `assets/fonts/OFL-FiraSans.txt`, `assets/fonts/OFL-Fredoka.txt`).
+- Le code et le thème du site : licence MIT (`LICENSE.txt`).
+- Les **paroles** des chansons (`_songs/`) appartiennent à leurs auteurs et ne sont pas couvertes par cette licence.
+- Polices Fredoka, Atkinson Hyperlegible et Fira Sans : SIL Open Font License (`assets/fonts/OFL-Fredoka.txt`, `assets/fonts/OFL-AtkinsonHyperlegible.txt`, `assets/fonts/OFL-FiraSans.txt`).
