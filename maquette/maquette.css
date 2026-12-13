@@ -222,15 +222,26 @@ a {
 
 /* --- Clavier : socle de l'en-tête, juste au-dessus de la barre --- */
 
+/* Sur téléphone, le clavier va d'un bord à l'autre. Sur grand écran, il s'arrête
+   à la largeur de la colonne, sur un nombre entier d'octaves :
+   7 octaves de 84 px sur les pages compactes, 5 octaves de 119 px sur l'accueil. */
 .clavier {
   display: block;
-  margin-top: 0.75rem;
+  max-width: 588px;
+  margin: 0.75rem auto 0;
   border-top: 3px solid var(--rouge);
   border-bottom: 1px solid var(--touche-trait);
 }
 
 .page-accueil .clavier {
+  max-width: 595px;
   margin-top: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .clavier {
+    border-inline: 1px solid var(--touche-trait);
+  }
 }
 
 /* --- Barre collante : « Aller au n° » et thème --- */

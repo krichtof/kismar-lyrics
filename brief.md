@@ -148,6 +148,7 @@ Utiliser `font-display: swap` et une pile de secours système.
   - un **vrai clavier** : une octave dessinée en SVG (7 touches blanches, touches noires groupées par 2 et par 3) et répétée sur toute la largeur. Un clavier faux se remarquerait tout de suite ;
   - un **filet rouge** au-dessus des touches, comme le feutre posé au-dessus du clavier d'un piano ;
   - environ **42 px de haut sur l'accueil**, **24 px sur les autres pages** (touches un peu tassées en hauteur), pour laisser la place aux paroles ;
+  - **sur téléphone**, il va d'un bord à l'autre de l'écran ; **sur grand écran**, il s'arrête à la largeur de la colonne de contenu, sur un **nombre entier d'octaves** (pas de touche coupée au bout), avec un fin contour à chaque extrémité. La guirlande, elle, reste sur toute la largeur ;
   - en sombre, les touches blanches restent claires : un piano éclairé sur scène ;
   - décoratif (`aria-hidden="true"`), et jamais sur les paroles.
 - **Pied de page** : une ligne qui dit que le site ne dépose aucun cookie et ne suit personne. Le texte vient de `_data/`.
