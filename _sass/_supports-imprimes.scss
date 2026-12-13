@@ -44,6 +44,32 @@ body { font-family: Arial, Helvetica, sans-serif; }
 
 .support p { margin: 0; }
 
+// --- Guirlande de fanions, en noir et blanc ---
+// En haut de chaque support, en dehors du flux : elle ne déplace pas le contenu.
+
+.definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.support { position: relative; }
+
+.guirlande-imprimee {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.guirlande-imprimee__cordon { fill: none; stroke: #000; stroke-width: 1.2; }
+.fanion { stroke: #000; stroke-width: 1.2; stroke-linejoin: round; }
+.fanion--noir { fill: #000; }
+.fanion--contour { fill: #fff; }
+.fanion--hachure { fill: url(#hachures); }
+.fanion--gris { fill: #999; }
+
+// Affiche : toute la largeur, au ras de la marge du haut
+.affiche .guirlande-imprimee { top: 0; left: 0; width: 100%; }
+
+// Flyers : à 5 mm des bords, hors de la zone que les imprimantes n'impriment pas
+.planche .guirlande-imprimee { top: 5mm; left: 5mm; width: calc(100% - 10mm); }
+
 .support__titre {
   font-family: $fredoka;
   font-weight: 600;
@@ -84,7 +110,7 @@ body { font-family: Arial, Helvetica, sans-serif; }
 }
 
 // Traits de coupe entre les vignettes uniquement
-.planche .support { padding: 6mm; }
+.planche .support { padding: 14mm 6mm 6mm; }  // en haut : la place de la guirlande
 .planche .support:not(:nth-child(4n)) { border-right: $coupe; }
 .planche .support:nth-child(-n+4) { border-bottom: $coupe; }
 
@@ -131,6 +157,8 @@ body { font-family: Arial, Helvetica, sans-serif; }
   }
 
   .affiche .consignes { max-width: 210mm; }
+
+  .affiche .guirlande-imprimee { top: 15mm; left: 15mm; width: calc(100% - 30mm); }
 
   .affiche .support {
     width: 210mm;

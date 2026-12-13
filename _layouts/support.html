@@ -9,6 +9,15 @@
 </head>
 <body class="{{ page.format }}">
 
+<svg class="definitions" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="hachures" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="4" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#000" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+</svg>
+
 <header class="consignes">
   <h1>{{ page.title }}</h1>
   <p>{{ page.consignes }}</p>

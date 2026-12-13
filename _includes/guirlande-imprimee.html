@@ -1,0 +1,27 @@
+{%- comment -%}
+  Guirlande de fanions pour les supports imprimés (affiche, flyers), pensée pour
+  le noir et blanc : les fanions alternent noir plein, contour seul, hachures et gris,
+  au lieu des couleurs du site, qui deviendraient des gris semblables.
+  Paramètre : festons (nombre de festons de 5 fanions, 2 par défaut).
+  Le motif de hachures est défini une seule fois dans _layouts/support.html.
+{%- endcomment -%}
+{%- assign festons = include.festons | default: 2 -%}
+{%- assign largeur = festons | times: 210 -%}
+{%- assign dernier = festons | minus: 1 -%}
+{%- assign xs = "6,48,90,132,174" | split: "," -%}
+{%- assign ys = "9.6,14.4,16,14.4,9.6" | split: "," -%}
+{%- assign types = "noir,contour,hachure,gris" | split: "," -%}
+<svg class="guirlande-imprimee" viewBox="0 0 {{ largeur }} 46" aria-hidden="true" focusable="false">
+  {%- for f in (0..dernier) %}
+  {%- assign x0 = f | times: 210 %}
+  <path class="guirlande-imprimee__cordon" d="M{{ x0 }},6 Q{{ x0 | plus: 105 }},26 {{ x0 | plus: 210 }},6"/>
+  {%- for x in xs %}
+    {%- assign y = ys[forloop.index0] | plus: 0 -%}
+    {%- assign gauche = x | plus: x0 -%}
+    {%- assign milieu = gauche | plus: 15 -%}
+    {%- assign droite = gauche | plus: 30 -%}
+    {%- assign rang = f | times: 5 | plus: forloop.index0 | modulo: 4 %}
+  <polygon class="fanion fanion--{{ types[rang] }}" points="{{ gauche }},{{ y }} {{ droite }},{{ y }} {{ milieu }},{{ y | plus: 28 }}"/>
+  {%- endfor %}
+  {%- endfor %}
+</svg>
