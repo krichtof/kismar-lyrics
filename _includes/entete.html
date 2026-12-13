@@ -1,6 +1,5 @@
 {%- comment -%}
-  En-tête de toutes les pages publiques : guirlande, nom du site, menu,
-  puis la « scène » : le clavier et la chope posée à sa droite.
+  En-tête de toutes les pages publiques : guirlande, nom du site, menu, clavier.
   L'accueil a un en-tête plus grand, avec l'accroche et le lieu de la soirée.
 {%- endcomment -%}
 {%- assign accueil = false -%}
@@ -26,8 +25,5 @@
     </nav>
   </div>
 
-  <div class="scene{% if accueil %} scene--grande{% endif %}">
-    {% include clavier.html grand=accueil %}
-    {% include chope.html %}
-  </div>
+  {% include clavier.html grand=accueil %}
 </header>

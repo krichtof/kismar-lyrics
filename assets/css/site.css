@@ -52,7 +52,6 @@
   --sur-vert: #ffffff;
   --focus: #2459c9;
   --touche-blanche: #ffffff;
-  --mousse: #ffffff;
   --touche-noire: #1b2147;
   --touche-trait: #1b2147;
   --sur-touche: #1b2147;
@@ -82,8 +81,6 @@
     --sur-vert: #141833;
     --focus: #ffd23f;
     --touche-blanche: #f3f1ea;
-  --mousse: #f3f1ea;
-    --mousse: #f3f1ea;
     --touche-noire: #141833;
     --touche-trait: #8a8fa8;
     --sur-touche: #141833;
@@ -110,7 +107,6 @@
   --sur-vert: #141833;
   --focus: #ffd23f;
   --touche-blanche: #f3f1ea;
-  --mousse: #f3f1ea;
   --touche-noire: #141833;
   --touche-trait: #8a8fa8;
   --sur-touche: #141833;
@@ -225,53 +221,27 @@ a {
   border-bottom-color: var(--rouge);
 }
 
-/* --- La scène : le clavier, socle de l'en-tête, et la chope posée à sa droite ---
-   Le clavier s'arrête toujours sur un nombre entier d'octaves (pas de touche coupée) :
-   84 px par octave sur les pages compactes, 119 px sur l'accueil.
-   Sur téléphone, la scène va d'un bord à l'autre ; sur grand écran, elle s'arrête
-   à la largeur de la colonne. */
+/* --- Clavier : socle de l'en-tête, juste au-dessus de la barre --- */
 
-.scene {
-  --octave: 84px;
-  --chope: 1.75rem;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.6rem;
-  max-width: 37.5rem;
+/* Sur téléphone, le clavier va d'un bord à l'autre. Sur grand écran, il s'arrête
+   à la largeur de la colonne, sur un nombre entier d'octaves :
+   7 octaves de 84 px sur les pages compactes, 5 octaves de 119 px sur l'accueil. */
+.clavier {
+  display: block;
+  max-width: 588px;
   margin: 0.75rem auto 0;
-  padding-right: 1rem;
+  border-top: 3px solid var(--rouge);
+  border-bottom: 1px solid var(--touche-trait);
 }
 
-.scene--grande {
-  --octave: 119px;
-  --chope: 2.75rem;
+.clavier--grand {
+  max-width: 595px;
   margin-top: 1.25rem;
 }
 
-.clavier {
-  display: block;
-  flex: none;
-  width: calc(100% - var(--chope) - 0.6rem);
-  width: round(down, 100% - var(--chope) - 0.6rem, var(--octave));
-  border-top: 3px solid var(--rouge);
-  border-bottom: 1px solid var(--touche-trait);
-  border-right: 1px solid var(--touche-trait);
-}
-
-.chope {
-  display: block;
-  flex: none;
-  width: var(--chope);
-  height: auto;
-}
-
 @media (min-width: 600px) {
-  .scene {
-    padding-right: 0;
-  }
-
   .clavier {
-    border-left: 1px solid var(--touche-trait);
+    border-inline: 1px solid var(--touche-trait);
   }
 }
 
