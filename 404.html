@@ -1,16 +1,21 @@
 ---
 layout: default
-title: Page introuvable
+title: Fausse note
 permalink: /404.html
 ---
+{%- comment -%}
+  Page introuvable, « Fausse note ! ». Elle sert aussi aux URL courtes :
+  /47/ redirige vers la chanson n° 47 (table dans assets/js/numeros.js) ;
+  si le numéro n'existe pas, le message le dit.
+{%- endcomment -%}
+{%- assign txt = site.data.interface -%}
+<h1 class="page-titre">{{ txt.fausse_note.titre }}</h1>
 
+{% include clavier-fausse-note.html %}
 
-  <h1 class="content-title divided">Page introuvable</h1>
+<p class="intro" id="fausse-note-message" data-inconnu="{{ txt.aller.inconnu | escape }}">{{ txt.fausse_note.texte }}</p>
 
-  <p class="not-found__message" id="not-found-message">Cette page n'existe pas.</p>
-
-  <p class="not-found__back"><a href="{{ '/' | relative_url }}">Voir toutes les chansons</a></p>
-
+<p class="retour"><a href="{{ '/' | relative_url }}">{{ txt.fausse_note.lien }}</a></p>
 
 <script>
   // URL courte : /47/ (ou /47) redirige vers la chanson n° 47.
@@ -28,8 +33,9 @@ permalink: /404.html
     if (url) {
       window.location.replace(url);
     } else {
-      document.getElementById("not-found-message").textContent =
-        "Il n'y a pas de chanson n° " + match[1].replace(/^0+(?=\d)/, "") + ".";
+      var message = document.getElementById("fausse-note-message");
+      message.textContent = message.getAttribute("data-inconnu")
+        .replace("{n}", match[1].replace(/^0+(?=\d)/, ""));
     }
   });
 </script>

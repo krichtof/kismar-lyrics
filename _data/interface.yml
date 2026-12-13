@@ -22,4 +22,9 @@ chanson:
   agrandir: Agrandir les paroles
   retour: Toutes les chansons
 
+fausse_note:
+  titre: "Fausse note !"
+  texte: Cette page n’existe pas. Si tu as tapé un numéro, vérifie-le dans la liste.
+  lien: Voir toutes les chansons
+
 pied: Ce site ne dépose aucun cookie et ne te suit pas.

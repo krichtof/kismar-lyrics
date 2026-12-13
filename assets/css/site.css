@@ -576,6 +576,16 @@ html:not(.js) .taille {
   margin: 0 0 1rem;
 }
 
+/* --- Fausse note (page introuvable) --- */
+
+.fausse-note {
+  display: block;
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  margin: 1.5rem 0;
+}
+
 /* --- Pied de page --- */
 
 .pied {
