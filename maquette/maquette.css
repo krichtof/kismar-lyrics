@@ -50,6 +50,9 @@
   --sur-bleu: #ffffff;
   --sur-vert: #ffffff;
   --focus: #2459c9;
+  --touche-blanche: #ffffff;
+  --touche-noire: #1b2147;
+  --touche-trait: #1b2147;
   --lune: inline;
   --soleil: none;
 }
@@ -75,6 +78,9 @@
     --sur-bleu: #141833;
     --sur-vert: #141833;
     --focus: #ffd23f;
+    --touche-blanche: #f3f1ea;
+    --touche-noire: #141833;
+    --touche-trait: #8a8fa8;
     --lune: none;
     --soleil: inline;
   }
@@ -97,6 +103,9 @@
   --sur-bleu: #141833;
   --sur-vert: #141833;
   --focus: #ffd23f;
+  --touche-blanche: #f3f1ea;
+  --touche-noire: #141833;
+  --touche-trait: #8a8fa8;
   --lune: none;
   --soleil: inline;
 }
@@ -208,15 +217,27 @@ a {
   border-bottom-color: var(--rouge);
 }
 
+/* --- Clavier : socle de l'en-tête, juste au-dessus de la barre --- */
+
+.clavier {
+  display: block;
+  margin-top: 0.75rem;
+  border-top: 3px solid var(--rouge);
+  border-bottom: 1px solid var(--touche-trait);
+}
+
+.page-accueil .clavier {
+  margin-top: 1.25rem;
+}
+
 /* --- Barre collante : « Aller au n° » et thème --- */
 
 .barre {
   position: sticky;
   top: 0;
   z-index: 10;
-  margin-top: 0.5rem;
   background: var(--fond-barre);
-  border-block: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -512,6 +533,16 @@ html:not(.js) .taille {
 
 .etapes p {
   margin: 0;
+}
+
+/* --- Fausse note (page introuvable) --- */
+
+.fausse-note {
+  display: block;
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  margin: 1.5rem 0;
 }
 
 /* --- Pied de page --- */
