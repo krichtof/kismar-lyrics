@@ -52,6 +52,7 @@
   --sur-vert: #ffffff;
   --focus: #2459c9;
   --touche-blanche: #ffffff;
+  --mousse: #ffffff;
   --touche-noire: #1b2147;
   --touche-trait: #1b2147;
   --sur-touche: #1b2147;
@@ -81,6 +82,8 @@
     --sur-vert: #141833;
     --focus: #ffd23f;
     --touche-blanche: #f3f1ea;
+  --mousse: #f3f1ea;
+    --mousse: #f3f1ea;
     --touche-noire: #141833;
     --touche-trait: #8a8fa8;
     --sur-touche: #141833;
@@ -107,6 +110,7 @@
   --sur-vert: #141833;
   --focus: #ffd23f;
   --touche-blanche: #f3f1ea;
+  --mousse: #f3f1ea;
   --touche-noire: #141833;
   --touche-trait: #8a8fa8;
   --sur-touche: #141833;
@@ -198,6 +202,14 @@ a {
   margin: 0.6rem 0 0;
   font: 500 1.25rem/1.3 "Fredoka", system-ui, sans-serif;
   color: var(--encre-douce);
+}
+
+.chope {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.5em;
+  vertical-align: -0.3em;
+  margin-left: 0.1em;
 }
 
 .menu ul {

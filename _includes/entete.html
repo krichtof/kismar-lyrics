@@ -11,7 +11,7 @@
   <div class="colonne">
     {%- if accueil %}
     <h1 class="nom nom--grand"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-    <p class="accroche">{{ site.accroche }} {{ site.lieu }}</p>
+    <p class="accroche">{{ site.accroche }} {{ site.lieu }} {% include chope.html %}</p>
     {%- else %}
     <p class="nom"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
     {%- endif %}
