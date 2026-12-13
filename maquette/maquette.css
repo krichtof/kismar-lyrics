@@ -381,52 +381,65 @@ html:not(.js) .barre {
   left: 0.85rem;
 }
 
-/* --- Touche de piano : variante des tickets, à comparer ---
-   L'avant d'une touche blanche : haut droit, bas arrondi, contour à l'encre.
-   La couleur du numéro devient un bandeau en haut, comme le feutre du clavier. */
+/* --- Note de musique : variante des tickets, à comparer ---
+   Une noire : tête ovale penchée, remplie de la couleur du numéro, hampe à droite.
+   Tout est en em : la taille de police règle la taille de la note. */
 
-.touche {
+.note {
   --c: var(--rouge);
+  --sur: var(--sur-rouge);
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  min-width: 2.75rem;
-  height: 3.25rem;
+  width: 2.75em;
+  height: 2.9em;
   margin: 0;
-  padding: 0 0.35rem 0.45rem;
-  border: 2px solid var(--touche-noire);
-  border-radius: 0 0 8px 8px;
-  background: var(--touche-blanche);
-  box-shadow: inset 0 6px 0 var(--c);
-  color: var(--sur-touche);
-  font: 600 1.25rem/1 "Fredoka", system-ui, sans-serif;
+  padding: 0 0.25em 0.42em 0;
+  color: var(--sur);
+  font: 600 1.2rem/1 "Fredoka", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
-.touche--1 { --c: var(--jaune); }
-.touche--2 { --c: var(--bleu); }
-.touche--3 { --c: var(--vert); }
-
-.touche--grand {
-  min-width: 4rem;
-  height: 5rem;
-  padding-bottom: 0.6rem;
-  border-radius: 0 0 11px 11px;
-  box-shadow: inset 0 9px 0 var(--c);
-  font-size: 2.125rem;
+.note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 2.5em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--c);
+  transform: rotate(-18deg);
 }
 
-/* Ni ticket ni touche ne s'étirent à la largeur de leur colonne */
+.note::after {
+  content: "";
+  position: absolute;
+  left: 2.27em;
+  top: 0;
+  bottom: 1.05em;
+  width: 0.17em;
+  border-radius: 1px;
+  background: var(--c);
+}
+
+.note--1 { --c: var(--jaune); --sur: var(--sur-jaune); }
+.note--2 { --c: var(--bleu); --sur: var(--sur-bleu); }
+.note--3 { --c: var(--vert); --sur: var(--sur-vert); }
+
+.note--grand {
+  font-size: 1.875rem;
+}
+
+/* Ni ticket ni note ne s'étirent à la largeur de leur colonne */
 .liste .ticket,
-.liste .touche,
+.liste .note,
 .etapes .ticket,
-.etapes .touche {
+.etapes .note {
   justify-self: start;
-}
-
-.liste .touche,
-.etapes .touche {
-  justify-self: center;
 }
 
 /* --- Page de comparaison --- */
