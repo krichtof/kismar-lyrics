@@ -204,14 +204,6 @@ a {
   color: var(--encre-douce);
 }
 
-.chope {
-  display: inline-block;
-  width: 1.35em;
-  height: 1.5em;
-  vertical-align: -0.3em;
-  margin-left: 0.1em;
-}
-
 .menu ul {
   display: flex;
   flex-wrap: wrap;
@@ -233,27 +225,53 @@ a {
   border-bottom-color: var(--rouge);
 }
 
-/* --- Clavier : socle de l'en-tête, juste au-dessus de la barre --- */
+/* --- La scène : le clavier, socle de l'en-tête, et la chope posée à sa droite ---
+   Le clavier s'arrête toujours sur un nombre entier d'octaves (pas de touche coupée) :
+   84 px par octave sur les pages compactes, 119 px sur l'accueil.
+   Sur téléphone, la scène va d'un bord à l'autre ; sur grand écran, elle s'arrête
+   à la largeur de la colonne. */
 
-/* Sur téléphone, le clavier va d'un bord à l'autre. Sur grand écran, il s'arrête
-   à la largeur de la colonne, sur un nombre entier d'octaves :
-   7 octaves de 84 px sur les pages compactes, 5 octaves de 119 px sur l'accueil. */
-.clavier {
-  display: block;
-  max-width: 588px;
+.scene {
+  --octave: 84px;
+  --chope: 1.75rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  max-width: 37.5rem;
   margin: 0.75rem auto 0;
-  border-top: 3px solid var(--rouge);
-  border-bottom: 1px solid var(--touche-trait);
+  padding-right: 1rem;
 }
 
-.clavier--grand {
-  max-width: 595px;
+.scene--grande {
+  --octave: 119px;
+  --chope: 2.75rem;
   margin-top: 1.25rem;
 }
 
+.clavier {
+  display: block;
+  flex: none;
+  width: calc(100% - var(--chope) - 0.6rem);
+  width: round(down, 100% - var(--chope) - 0.6rem, var(--octave));
+  border-top: 3px solid var(--rouge);
+  border-bottom: 1px solid var(--touche-trait);
+  border-right: 1px solid var(--touche-trait);
+}
+
+.chope {
+  display: block;
+  flex: none;
+  width: var(--chope);
+  height: auto;
+}
+
 @media (min-width: 600px) {
+  .scene {
+    padding-right: 0;
+  }
+
   .clavier {
-    border-inline: 1px solid var(--touche-trait);
+    border-left: 1px solid var(--touche-trait);
   }
 }
 
