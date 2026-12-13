@@ -4,7 +4,6 @@ title: Let it be
 number: 34
 singer: The Beatles
 styles: pop
-youtube: F11YKnRPkng
 lang: en
 ---
 When I find myself in times of trouble  
