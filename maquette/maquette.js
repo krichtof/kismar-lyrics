@@ -53,7 +53,7 @@
       }
       var url = window.kismarSongUrl && window.kismarSongUrl(valeur);
       if (!url) {
-        message.textContent = "Il n'y a pas de chanson n° " + valeur + ".";
+        message.textContent = "Il n’y a pas de chanson n°\u00a0" + valeur + ".";
         input.select();
         return;
       }

@@ -56,8 +56,8 @@
   </div>
 
   {%- comment -%}
-    Clavier : une octave (7 touches blanches, touches noires groupées par 2 et par 3),
-    répétée sur toute la largeur. Plus haut sur l'accueil, fin ailleurs.
+    Clavier : une octave (7 touches blanches, touches noires groupées par 2 et par 3),
+    répétée sur toute la largeur. Plus haut sur l’accueil, fin ailleurs.
     Le filet rouge du haut rappelle le feutre posé au-dessus des touches.
   {%- endcomment -%}
   {%- if page.type == "accueil" -%}{%- assign echelle = "1.7 1.4" -%}{%- assign hauteur = 42 -%}{%- else -%}{%- assign echelle = "1.2 0.8" -%}{%- assign hauteur = 24 -%}{%- endif %}
@@ -103,7 +103,7 @@
   {% capture paroles %}{{ song.content | replace: "<p>", '<p><span class="vers">' | replace: "</p>", "</span></p>" | replace: "<br />", '</span><span class="vers">' }}{% endcapture %}
   <article class="chanson"{% if song.lang %} lang="{{ song.lang }}"{% endif %}>
     <header class="chanson__tete">
-      <p class="ticket ticket--grand ticket--{{ teinte }}" lang="fr"><span class="visuellement-cache">Chanson n° </span>{{ song.number }}</p>
+      <p class="note note--grand note--{{ teinte }}" lang="fr"><span class="visuellement-cache">Chanson n° </span>{{ song.number }}</p>
       <div>
         <h1 class="chanson__titre">{{ song.title }}</h1>
         <p class="chanson__interprete">{{ song.singer }}</p>

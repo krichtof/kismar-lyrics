@@ -328,61 +328,9 @@ html:not(.js) .barre {
   display: none;
 }
 
-/* --- Ticket de tombola : le numéro qu'on crie ---
-   Encoches rondes sur les côtés, souche perforée à gauche.
-   La couleur dépend du numéro (numéro modulo 4) : la 47 a la même couleur partout. */
-
-.ticket {
-  --c: var(--rouge);
-  --sur: var(--sur-rouge);
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 3.75rem;
-  height: 2.5rem;
-  margin: 0;
-  padding: 0 0.6rem 0 1.15rem;
-  border-radius: 3px;
-  background: var(--c);
-  color: var(--sur);
-  font: 600 1.25rem/1 "Fredoka", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  -webkit-mask:
-    radial-gradient(circle at 0 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 100% 0 / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle at 0 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 100% 0 / 51% 100% no-repeat;
-}
-
-.ticket::before {
-  content: "";
-  position: absolute;
-  left: 0.6rem;
-  top: 18%;
-  bottom: 18%;
-  border-left: 2px dotted currentColor;
-  opacity: 0.5;
-}
-
-.ticket--1 { --c: var(--jaune); --sur: var(--sur-jaune); }
-.ticket--2 { --c: var(--bleu); --sur: var(--sur-bleu); }
-.ticket--3 { --c: var(--vert); --sur: var(--sur-vert); }
-
-.ticket--grand {
-  min-width: 5.25rem;
-  height: 3.75rem;
-  padding-left: 1.6rem;
-  font-size: 2.125rem;
-}
-
-.ticket--grand::before {
-  left: 0.85rem;
-}
-
-/* --- Note de musique : variante des tickets, à comparer ---
-   Une noire : tête ovale penchée, remplie de la couleur du numéro, hampe à droite.
+/* --- Numéro de chanson : une note de musique ---
+   Une noire : tête ovale penchée, remplie de la couleur du numéro, hampe fine à droite.
+   La couleur dépend du numéro (numéro modulo 4) : la 47 a la même couleur partout.
    Tout est en em : la taille de police règle la taille de la note. */
 
 .note {
@@ -393,12 +341,12 @@ html:not(.js) .barre {
   display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  width: 2.75em;
-  height: 2.9em;
+  width: 2.55em;
+  height: 3.1em;
   margin: 0;
-  padding: 0 0.25em 0.42em 0;
+  padding: 0 0.25em 0.36em 0;
   color: var(--sur);
-  font: 600 1.2rem/1 "Fredoka", system-ui, sans-serif;
+  font: 600 1.125rem/1 "Fredoka", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -408,21 +356,20 @@ html:not(.js) .barre {
   left: 0;
   bottom: 0;
   z-index: -1;
-  width: 2.5em;
-  height: 1.8em;
+  width: 2.3em;
+  height: 1.6em;
   border-radius: 50%;
   background: var(--c);
-  transform: rotate(-18deg);
+  transform: rotate(-20deg);
 }
 
 .note::after {
   content: "";
   position: absolute;
-  left: 2.27em;
+  left: 2.1em;
   top: 0;
-  bottom: 1.05em;
-  width: 0.17em;
-  border-radius: 1px;
+  bottom: 1em;
+  width: max(0.09em, 1.5px);
   background: var(--c);
 }
 
@@ -431,39 +378,13 @@ html:not(.js) .barre {
 .note--3 { --c: var(--vert); --sur: var(--sur-vert); }
 
 .note--grand {
-  font-size: 1.875rem;
+  font-size: 1.75rem;
 }
 
-/* Ni ticket ni note ne s'étirent à la largeur de leur colonne */
-.liste .ticket,
+/* La note ne s'étire pas à la largeur de sa colonne */
 .liste .note,
-.etapes .ticket,
 .etapes .note {
   justify-self: start;
-}
-
-/* --- Page de comparaison --- */
-
-.comparaison {
-  display: grid;
-  gap: 2.5rem;
-}
-
-.comparaison__nom {
-  margin: 1.5rem 0 0;
-  padding-bottom: 0.4rem;
-  border-bottom: 3px solid var(--encre);
-  font: 600 1.375rem/1.2 "Fredoka", system-ui, sans-serif;
-}
-
-.etapes.etapes--mini li {
-  grid-template-columns: 5.25rem 1fr;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.etapes.etapes--mini p {
-  font: 600 1.25rem/1.2 "Fredoka", system-ui, sans-serif;
 }
 
 /* --- Liste des chansons --- */
@@ -480,7 +401,7 @@ html:not(.js) .barre {
 
 .liste a {
   display: grid;
-  grid-template-columns: 4.25rem 1fr;
+  grid-template-columns: 3.25rem 1fr;
   column-gap: 0.75rem;
   align-items: center;
   min-height: 3.75rem;
@@ -608,7 +529,7 @@ html:not(.js) .taille {
 
 .etapes li {
   display: grid;
-  grid-template-columns: 5.25rem 1fr;
+  grid-template-columns: 4.5rem 1fr;
   gap: 1rem;
   align-items: start;
   margin-bottom: 1.5rem;
