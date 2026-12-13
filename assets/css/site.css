@@ -543,6 +543,39 @@ html:not(.js) .taille {
   font: 500 1.0625rem/1.4 "Fredoka", system-ui, sans-serif;
 }
 
+/* --- Pages de texte : introduction et étapes (Comment ça marche) --- */
+
+.intro {
+  font-size: 1.25rem;
+}
+
+.etapes {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes li {
+  display: grid;
+  grid-template-columns: 3.75rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.etapes h2 {
+  margin: 0.2rem 0 0.25rem;
+  font: 600 1.375rem/1.2 "Fredoka", system-ui, sans-serif;
+}
+
+.etapes p {
+  margin: 0;
+}
+
+.texte p {
+  margin: 0 0 1rem;
+}
+
 /* --- Pied de page --- */
 
 .pied {

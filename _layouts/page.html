@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%}
+  Page de texte (par exemple « Comment ça marche ») : titre, introduction et
+  étapes facultatives (front matter `intro` et `etapes`), puis le contenu Markdown.
+  Chaque étape est numérotée par une grande note de musique.
+{%- endcomment -%}
+<h1 class="page-titre">{{ page.title }}</h1>
+
+{%- if page.intro %}
+<p class="intro">{{ page.intro }}</p>
+{%- endif %}
+
+{%- if page.etapes %}
+<ol class="etapes">
+  {%- for etape in page.etapes %}
+  <li>
+    <span class="etapes__note">{% include note.html n=forloop.index grand=true %}</span>
+    <div>
+      <h2>{{ etape.titre }}</h2>
+      <p>{{ etape.texte }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endif %}
+
+<div class="texte">
+{{ content }}
+</div>
