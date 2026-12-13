@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icône du Piano Kismar : une croche jaune sur fond bleu nuit, comme les numéros du site -->
+  <rect width="64" height="64" rx="14" fill="#1b2147"/>
+  <g fill="#ffd23f" transform="translate(12 7) scale(0.98)">
+    <ellipse cx="16" cy="41" rx="14.5" ry="10.5" transform="rotate(-20 16 41)"/>
+    <rect x="26.6" y="2" width="4" height="37"/>
+    <path d="M30.6 2C31.2 9 39.5 12 38.5 22C37.8 16.5 34.3 13.5 30.6 13Z"/>
+  </g>
+</svg>
