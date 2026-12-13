@@ -1,12 +1,15 @@
+{%- comment -%}
+  Une chanson dans une liste : note du numéro, titre et, si interprete=true, l'interprète.
+  Toute la ligne est cliquable.
+{%- endcomment -%}
 <li>
-  <a href="{{ song.url | absolute_url }}" class="post-link">
-    <div class="post-link__heading">
-      <h1 class="post-link__title">      
-        <span class="song-number">{{ song.number }}</span>{{ song.title }}
-      </h1>
-    </div>
-    <span class="post-date">
-      {{ song.singer }}
+  <a href="{{ song.url | relative_url }}">
+    <span class="liste__note"><span class="visuellement-cache">n° {{ song.number }}</span>{% include note.html n=song.number %}</span>
+    <span class="liste__texte">
+      <span class="liste__titre"{% if song.lang %} lang="{{ song.lang }}"{% endif %}>{{ song.title }}</span>
+      {%- if include.interprete %}
+      <span class="liste__interprete">{{ song.singer }}</span>
+      {%- endif %}
     </span>
   </a>
 </li>

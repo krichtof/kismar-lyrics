@@ -379,6 +379,85 @@ html:not(.js) .barre {
 
 
 
+/* --- Titre d'une page (Interprètes, Comment ça marche…) --- */
+
+.page-titre {
+  margin: 1.5rem 0 0.5rem;
+  font: 600 clamp(1.875rem, 8vw, 2.5rem)/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+/* --- Listes de chansons (accueil et interprètes) --- */
+
+.liste {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li + li {
+  border-top: 1px solid var(--trait);
+}
+
+.liste a {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  min-height: 3.75rem;
+  padding-block: 0.7rem;
+  text-decoration: none;
+}
+
+.liste__titre {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.liste__interprete {
+  display: block;
+  color: var(--encre-douce);
+}
+
+.liste a:hover .liste__titre {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* --- Interprètes : une section par interprète, nom de tri mis en valeur --- */
+
+.interprete {
+  margin-top: 2rem;
+}
+
+.interprete__nom {
+  margin: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--encre);
+  font: 500 1.375rem/1.2 "Fredoka", system-ui, sans-serif;
+  color: var(--encre-douce);
+}
+
+.interprete__nom strong {
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.interprete .liste {
+  margin-top: 0;
+}
+
+.interprete .liste a {
+  min-height: 3.5rem;
+  align-items: end;
+}
+
+/* Titre seul : aligné sur la tête de la note, pas sur sa hampe */
+.interprete .liste__texte {
+  padding-bottom: 0.3rem;
+}
+
 /* --- Pied de page --- */
 
 .pied {

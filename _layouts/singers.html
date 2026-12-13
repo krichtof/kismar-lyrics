@@ -2,13 +2,10 @@
 layout: default
 ---
 
-
-  <h1 class="content-title divided">
-    {{ page.title }}
-  </h1>
+<h1 class="page-titre">{{ page.title }}</h1>
 
   {%- comment -%}
-    Chansons publiques regroupées par chanteur. Les chanteurs sont triés sur leur
+    Chansons publiques regroupées par interprète. Les interprètes sont triés sur leur
     nom de tri : `singer_sort` s'il existe, sinon le dernier mot de `singer`
     (« Jacques Brel » → Brel, « The Beatles » → Beatles).
   {%- endcomment -%}
@@ -26,14 +23,14 @@ layout: default
   {%- endfor -%}
   {%- assign order = order | sort -%}
 
-  <div class="singer-groups">
+  <div class="interpretes">
     {%- for entry in order -%}
       {%- assign index = entry | split: "!" | last | plus: 0 -%}
       {%- assign group = groups[index] -%}
       {%- assign first_song = group.items | first -%}
       {%- assign sort_name = first_song.singer_sort | default: "" | strip -%}
 
-      {%- comment -%} Tri des chansons du chanteur par titre. {%- endcomment -%}
+      {%- comment -%} Tri des chansons de l'interprète par titre. {%- endcomment -%}
       {%- assign keyed = "" | split: "" -%}
       {%- for song in group.items -%}
         {%- capture key -%}{% include title-sort-key.html title=song.title %}!{{ forloop.index0 }}{%- endcapture -%}
@@ -41,8 +38,8 @@ layout: default
       {%- endfor -%}
       {%- assign keyed = keyed | sort %}
 
-    <section class="singer-group">
-      <h2 class="singer-group__name">
+    <section class="interprete">
+      <h2 class="interprete__nom">
         {%- if sort_name != "" and group.name contains sort_name -%}
           {%- capture strong_name -%}<strong>{{ sort_name }}</strong>{%- endcapture -%}
           {{ group.name | replace_first: sort_name, strong_name }}
@@ -53,16 +50,11 @@ layout: default
           {%- endfor -%}
         {%- endif -%}
       </h2>
-      <ul class="singer-group__songs">
+      <ul class="liste">
         {%- for key in keyed -%}
           {%- assign song_index = key | split: "!" | last | plus: 0 -%}
           {%- assign song = group.items[song_index] %}
-        <li>
-          <a href="{{ song.url | relative_url }}" class="singer-group__song">
-            <span class="song-number">{{ song.number }}</span>
-            <span class="singer-group__title">{{ song.title }}</span>
-          </a>
-        </li>
+        {% include song-list-item.html %}
         {%- endfor %}
       </ul>
     </section>
