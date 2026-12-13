@@ -53,6 +53,7 @@
   --touche-blanche: #ffffff;
   --touche-noire: #1b2147;
   --touche-trait: #1b2147;
+  --sur-touche: #1b2147;
   --lune: inline;
   --soleil: none;
 }
@@ -81,6 +82,7 @@
     --touche-blanche: #f3f1ea;
     --touche-noire: #141833;
     --touche-trait: #8a8fa8;
+    --sur-touche: #141833;
     --lune: none;
     --soleil: inline;
   }
@@ -106,6 +108,7 @@
   --touche-blanche: #f3f1ea;
   --touche-noire: #141833;
   --touche-trait: #8a8fa8;
+  --sur-touche: #141833;
   --lune: none;
   --soleil: inline;
 }
@@ -376,6 +379,78 @@ html:not(.js) .barre {
 
 .ticket--grand::before {
   left: 0.85rem;
+}
+
+/* --- Touche de piano : variante des tickets, à comparer ---
+   L'avant d'une touche blanche : haut droit, bas arrondi, contour à l'encre.
+   La couleur du numéro devient un bandeau en haut, comme le feutre du clavier. */
+
+.touche {
+  --c: var(--rouge);
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 3.25rem;
+  margin: 0;
+  padding: 0 0.35rem 0.45rem;
+  border: 2px solid var(--touche-noire);
+  border-radius: 0 0 8px 8px;
+  background: var(--touche-blanche);
+  box-shadow: inset 0 6px 0 var(--c);
+  color: var(--sur-touche);
+  font: 600 1.25rem/1 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.touche--1 { --c: var(--jaune); }
+.touche--2 { --c: var(--bleu); }
+.touche--3 { --c: var(--vert); }
+
+.touche--grand {
+  min-width: 4rem;
+  height: 5rem;
+  padding-bottom: 0.6rem;
+  border-radius: 0 0 11px 11px;
+  box-shadow: inset 0 9px 0 var(--c);
+  font-size: 2.125rem;
+}
+
+/* Ni ticket ni touche ne s'étirent à la largeur de leur colonne */
+.liste .ticket,
+.liste .touche,
+.etapes .ticket,
+.etapes .touche {
+  justify-self: start;
+}
+
+.liste .touche,
+.etapes .touche {
+  justify-self: center;
+}
+
+/* --- Page de comparaison --- */
+
+.comparaison {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.comparaison__nom {
+  margin: 1.5rem 0 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--encre);
+  font: 600 1.375rem/1.2 "Fredoka", system-ui, sans-serif;
+}
+
+.etapes.etapes--mini li {
+  grid-template-columns: 5.25rem 1fr;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.etapes.etapes--mini p {
+  font: 600 1.25rem/1.2 "Fredoka", system-ui, sans-serif;
 }
 
 /* --- Liste des chansons --- */
