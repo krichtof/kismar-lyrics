@@ -47,6 +47,7 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - brief.md
+  - brief-classeur.md
   - README.md
   - CODE_OF_CONDUCT.md
   - hitchens-theme.gemspec
