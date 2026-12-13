@@ -1,0 +1,529 @@
+/* Maquette de la refonte — Le Piano Kismar
+   Bal populaire pour tout ce qui entoure les paroles, lisibilité avant tout pour les paroles. */
+
+/* --- Polices --- */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../assets/fonts/fredoka-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../assets/fonts/fredoka-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* --- Couleurs : thème clair (encre bleu nuit sur papier blanc) --- */
+
+:root {
+  color-scheme: light;
+  --fond: #ffffff;
+  --fond-barre: rgb(255 255 255 / 0.94);
+  --encre: #1b2147;
+  --encre-douce: #4a5175;
+  --trait: #dfe2ec;
+  --cordon: #8a8fa8;
+  --rouge: #c8261c;
+  --jaune: #f5b800;
+  --bleu: #2459c9;
+  --vert: #17773f;
+  --sur-rouge: #ffffff;
+  --sur-jaune: #1b2147;
+  --sur-bleu: #ffffff;
+  --sur-vert: #ffffff;
+  --focus: #2459c9;
+  --lune: inline;
+  --soleil: none;
+}
+
+/* --- Thème sombre (nuit de bal, guirlandes allumées) ---
+   Deux blocs identiques : l'un suit le téléphone, l'autre le bouton. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fond: #141833;
+    --fond-barre: rgb(20 24 51 / 0.94);
+    --encre: #f3f1ea;
+    --encre-douce: #b9bdd6;
+    --trait: #2c3258;
+    --cordon: #5a6088;
+    --rouge: #ff7a6b;
+    --jaune: #ffd23f;
+    --bleu: #82adff;
+    --vert: #5ed38f;
+    --sur-rouge: #141833;
+    --sur-jaune: #141833;
+    --sur-bleu: #141833;
+    --sur-vert: #141833;
+    --focus: #ffd23f;
+    --lune: none;
+    --soleil: inline;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #141833;
+  --fond-barre: rgb(20 24 51 / 0.94);
+  --encre: #f3f1ea;
+  --encre-douce: #b9bdd6;
+  --trait: #2c3258;
+  --cordon: #5a6088;
+  --rouge: #ff7a6b;
+  --jaune: #ffd23f;
+  --bleu: #82adff;
+  --vert: #5ed38f;
+  --sur-rouge: #141833;
+  --sur-jaune: #141833;
+  --sur-bleu: #141833;
+  --sur-vert: #141833;
+  --focus: #ffd23f;
+  --lune: none;
+  --soleil: inline;
+}
+
+/* --- Base --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1.0625rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.colonne {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--encre);
+  color: var(--fond);
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+/* --- En-tête : guirlande, nom, accroche, menu --- */
+
+.guirlande {
+  display: block;
+}
+
+.nom {
+  margin: 0.75rem 0 0;
+  font: 600 1.375rem/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+.nom a {
+  text-decoration: none;
+}
+
+.nom--grand {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 12vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.accroche {
+  margin: 0.6rem 0 0;
+  font: 500 1.25rem/1.3 "Fredoka", system-ui, sans-serif;
+  color: var(--encre-douce);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.6rem 0 0.4rem;
+  border-bottom: 3px solid transparent;
+  font: 500 1rem/1.4 "Fredoka", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.menu a[aria-current="page"] {
+  border-bottom-color: var(--rouge);
+}
+
+/* --- Barre collante : « Aller au n° » et thème --- */
+
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-top: 0.5rem;
+  background: var(--fond-barre);
+  border-block: 1px solid var(--trait);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+html:not(.js) .barre {
+  display: none;
+}
+
+.barre__dedans {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.aller {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aller label {
+  font: 500 1.0625rem/1.2 "Fredoka", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.aller input {
+  width: 4.5ch;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.4rem;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--fond);
+  color: var(--encre);
+  font: 700 1.375rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
+  text-align: center;
+}
+
+.aller button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--encre);
+  color: var(--fond);
+  font: 600 1.0625rem/1 "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
+  border: 2px solid var(--trait);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.icone {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.icone--lune {
+  display: var(--lune);
+}
+
+.icone--soleil {
+  display: var(--soleil);
+}
+
+.aller__message {
+  margin-block: 0;
+  padding-bottom: 0.5rem;
+  color: var(--rouge);
+  font-weight: 700;
+}
+
+.aller__message:empty {
+  display: none;
+}
+
+/* --- Ticket de tombola : le numéro qu'on crie ---
+   Encoches rondes sur les côtés, souche perforée à gauche.
+   La couleur dépend du numéro (numéro modulo 4) : la 47 a la même couleur partout. */
+
+.ticket {
+  --c: var(--rouge);
+  --sur: var(--sur-rouge);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.75rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0 0.6rem 0 1.15rem;
+  border-radius: 3px;
+  background: var(--c);
+  color: var(--sur);
+  font: 600 1.25rem/1 "Fredoka", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 0.3rem, #000 calc(0.3rem + 0.5px)) 100% 0 / 51% 100% no-repeat;
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  top: 18%;
+  bottom: 18%;
+  border-left: 2px dotted currentColor;
+  opacity: 0.5;
+}
+
+.ticket--1 { --c: var(--jaune); --sur: var(--sur-jaune); }
+.ticket--2 { --c: var(--bleu); --sur: var(--sur-bleu); }
+.ticket--3 { --c: var(--vert); --sur: var(--sur-vert); }
+
+.ticket--grand {
+  min-width: 5.25rem;
+  height: 3.75rem;
+  padding-left: 1.6rem;
+  font-size: 2.125rem;
+}
+
+.ticket--grand::before {
+  left: 0.85rem;
+}
+
+/* --- Liste des chansons --- */
+
+.liste {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li + li {
+  border-top: 1px solid var(--trait);
+}
+
+.liste a {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  min-height: 3.75rem;
+  padding-block: 0.7rem;
+  text-decoration: none;
+}
+
+.liste__titre {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.liste__interprete {
+  display: block;
+  color: var(--encre-douce);
+}
+
+.liste a:hover .liste__titre {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* --- Page d'une chanson --- */
+
+.chanson__tete {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.chanson__titre {
+  margin: 0;
+  font: 600 clamp(1.75rem, 7vw, 2.5rem)/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+.chanson__interprete {
+  margin: 0.3rem 0 0;
+  font: 500 1.125rem/1.3 "Fredoka", system-ui, sans-serif;
+  color: var(--encre-douce);
+}
+
+.taille {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+html:not(.js) .taille {
+  display: none;
+}
+
+.taille button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--encre);
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.taille button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.taille__petit { font-size: 0.875rem; }
+.taille__grand { font-size: 1.25rem; }
+
+/* Taille des paroles : 6 paliers, 21 px par défaut */
+.paroles { font-size: 1.3125rem; }
+[data-taille="0"] .paroles { font-size: 1.0625rem; }
+[data-taille="1"] .paroles { font-size: 1.1875rem; }
+[data-taille="2"] .paroles { font-size: 1.3125rem; }
+[data-taille="3"] .paroles { font-size: 1.5rem; }
+[data-taille="4"] .paroles { font-size: 1.75rem; }
+[data-taille="5"] .paroles { font-size: 2rem; }
+
+.paroles {
+  line-height: 1.5;
+}
+
+.paroles p {
+  margin: 0 0 1em;
+}
+
+/* Un vers trop long passe à la ligne avec un retrait */
+.vers {
+  display: block;
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+
+.retour {
+  margin: 2rem 0 0;
+  font: 500 1.0625rem/1.4 "Fredoka", system-ui, sans-serif;
+}
+
+/* --- Comment ça marche --- */
+
+.page-titre {
+  margin: 1.5rem 0 0.5rem;
+  font: 600 clamp(1.875rem, 8vw, 2.5rem)/1.1 "Fredoka", system-ui, sans-serif;
+}
+
+.intro {
+  font-size: 1.25rem;
+}
+
+.etapes {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes li {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.etapes h2 {
+  margin: 0.2rem 0 0.25rem;
+  font: 600 1.375rem/1.2 "Fredoka", system-ui, sans-serif;
+}
+
+.etapes p {
+  margin: 0;
+}
+
+/* --- Pied de page --- */
+
+.pied {
+  margin-top: 3rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 1px solid var(--trait);
+  color: var(--encre-douce);
+  font-size: 0.9375rem;
+}
+
+.pied p {
+  margin-block: 0;
+}

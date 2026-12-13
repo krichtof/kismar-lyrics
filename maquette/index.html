@@ -1,0 +1,33 @@
+---
+layout: maquette
+type: accueil
+---
+<h2 class="visuellement-cache">Toutes les chansons</h2>
+
+{%- assign songs = site.songs | where_exp: "song", "song.hidden != true" -%}
+{%- assign keyed = "" | split: "" -%}
+{%- for song in songs -%}
+  {%- capture key -%}{% include title-sort-key.html title=song.title %}!{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign keyed = keyed | push: key -%}
+{%- endfor -%}
+{%- assign keyed = keyed | sort %}
+<ul class="liste">
+  {%- for key in keyed -%}
+    {%- assign song_index = key | split: "!" | last | plus: 0 -%}
+    {%- assign song = songs[song_index] -%}
+    {%- if song.slug == "aline" or song.slug == "des-que-le-vent-soufflera" or song.slug == "hey-jude" -%}
+      {%- capture lien -%}/maquette/{{ song.slug }}.html{%- endcapture -%}
+    {%- else -%}
+      {%- assign lien = song.url -%}
+    {%- endif %}
+  <li>
+    <a href="{{ lien | relative_url }}">
+      <span class="ticket ticket--{{ song.number | modulo: 4 }}"><span class="visuellement-cache">n° </span>{{ song.number }}</span>
+      <span class="liste__texte">
+        <span class="liste__titre"{% if song.lang %} lang="{{ song.lang }}"{% endif %}>{{ song.title }}</span>
+        <span class="liste__interprete">{{ song.singer }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
