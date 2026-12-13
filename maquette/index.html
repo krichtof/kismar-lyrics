@@ -22,7 +22,7 @@ type: accueil
     {%- endif %}
   <li>
     <a href="{{ lien | relative_url }}">
-      <span class="note note--{{ song.number | modulo: 4 }}"><span class="visuellement-cache">n° </span>{{ song.number }}</span>
+      <span class="liste__note"><span class="visuellement-cache">n° {{ song.number }}</span>{% include maquette-note.html n=song.number %}</span>
       <span class="liste__texte">
         <span class="liste__titre"{% if song.lang %} lang="{{ song.lang }}"{% endif %}>{{ song.title }}</span>
         <span class="liste__interprete">{{ song.singer }}</span>

@@ -99,11 +99,10 @@
 <main id="contenu" class="colonne">
 {% if page.chanson %}
   {% assign song = site.songs | where: "slug", page.chanson | first %}
-  {% assign teinte = song.number | modulo: 4 %}
   {% capture paroles %}{{ song.content | replace: "<p>", '<p><span class="vers">' | replace: "</p>", "</span></p>" | replace: "<br />", '</span><span class="vers">' }}{% endcapture %}
   <article class="chanson"{% if song.lang %} lang="{{ song.lang }}"{% endif %}>
     <header class="chanson__tete">
-      <p class="note note--grand note--{{ teinte }}" lang="fr"><span class="visuellement-cache">Chanson n° </span>{{ song.number }}</p>
+      <p class="chanson__note" lang="fr"><span class="visuellement-cache">Chanson n° {{ song.number }}</span>{% include maquette-note.html n=song.number grand=true %}</p>
       <div>
         <h1 class="chanson__titre">{{ song.title }}</h1>
         <p class="chanson__interprete">{{ song.singer }}</p>

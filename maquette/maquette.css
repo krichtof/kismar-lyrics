@@ -329,48 +329,26 @@ html:not(.js) .barre {
 }
 
 /* --- Numéro de chanson : une note de musique ---
-   Une noire : tête ovale penchée, remplie de la couleur du numéro, hampe fine à droite.
-   La couleur dépend du numéro (numéro modulo 4) : la 47 a la même couleur partout.
-   Tout est en em : la taille de police règle la taille de la note. */
+   Noire, croche ou double croche selon le numéro (voir _includes/maquette-note.html).
+   La couleur dépend du numéro : la 47 a la même note et la même couleur partout. */
 
 .note {
   --c: var(--rouge);
   --sur: var(--sur-rouge);
-  position: relative;
-  z-index: 0;
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 2.55em;
-  height: 3.1em;
-  margin: 0;
-  padding: 0 0.25em 0.36em 0;
-  color: var(--sur);
-  font: 600 1.125rem/1 "Fredoka", system-ui, sans-serif;
+  display: block;
+  width: 3rem;
+  height: auto;
+  overflow: visible;
+}
+
+.note__forme {
+  fill: var(--c);
+}
+
+.note__numero {
+  fill: var(--sur);
+  font: 600 16.5px "Fredoka", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-}
-
-.note::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: -1;
-  width: 2.3em;
-  height: 1.6em;
-  border-radius: 50%;
-  background: var(--c);
-  transform: rotate(-20deg);
-}
-
-.note::after {
-  content: "";
-  position: absolute;
-  left: 2.1em;
-  top: 0;
-  bottom: 1em;
-  width: max(0.09em, 1.5px);
-  background: var(--c);
 }
 
 .note--1 { --c: var(--jaune); --sur: var(--sur-jaune); }
@@ -378,14 +356,16 @@ html:not(.js) .barre {
 .note--3 { --c: var(--vert); --sur: var(--sur-vert); }
 
 .note--grand {
-  font-size: 1.75rem;
+  width: 4.75rem;
 }
 
-/* La note ne s'étire pas à la largeur de sa colonne */
-.liste .note,
-.etapes .note {
-  justify-self: start;
+.chanson__note,
+.liste__note,
+.etapes__note {
+  margin: 0;
 }
+
+
 
 /* --- Liste des chansons --- */
 
@@ -401,7 +381,7 @@ html:not(.js) .barre {
 
 .liste a {
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
+  grid-template-columns: 3.5rem 1fr;
   column-gap: 0.75rem;
   align-items: center;
   min-height: 3.75rem;
@@ -529,7 +509,7 @@ html:not(.js) .taille {
 
 .etapes li {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 4.75rem 1fr;
   gap: 1rem;
   align-items: start;
   margin-bottom: 1.5rem;

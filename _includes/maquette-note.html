@@ -1,0 +1,10 @@
+{%- comment -%}
+  Numéro de chanson en note de musique.
+  Couleur : numéro modulo 4. Valeur : numéro modulo 3 (noire, croche, double croche).
+  Une chanson garde donc toujours la même note et la même couleur.
+  Paramètres : n (numéro), grand (facultatif).
+{%- endcomment -%}
+{%- assign n = include.n | plus: 0 -%}
+{%- assign teinte = n | modulo: 4 -%}
+{%- assign valeur = n | modulo: 3 -%}
+<svg class="note note--{{ teinte }}{% if include.grand %} note--grand{% endif %}" viewBox="0 0 40 52" aria-hidden="true" focusable="false"><ellipse class="note__forme" cx="16" cy="41" rx="15.5" ry="11" transform="rotate(-20 16 41)"/><rect class="note__forme" x="28.8" y="2" width="1.6" height="36"/>{% if valeur >= 1 %}<path class="note__forme" d="M30.4 2C31 8.5 38.5 11 37.5 20C37 15 33.5 12.5 30.4 12Z"/>{% endif %}{% if valeur == 2 %}<path class="note__forme" d="M30.4 9C31 15.5 38.5 18 37.5 27C37 22 33.5 19.5 30.4 19Z"/>{% endif %}<text class="note__numero" x="16" y="41.5" text-anchor="middle" dominant-baseline="central">{{ n }}</text></svg>
