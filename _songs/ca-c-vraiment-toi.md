@@ -25,9 +25,10 @@ Mais dans tes pattes en rond moi je fais ron-ron
 Quelque chose en toi ne tourne pas rond  
 Mais autour de moi toi tu fais un rond  
   
-Et les balles doum doum et la vie des saints  
-Et leurs auréoles et le murmure de la ville  
-Et de ses machines molles rien ne t'affole  
+Des balles doum doum aux roues des bagnoles  
+La vie des saints et leurs auréoles  
+Le murmure de la ville et de ses machines molles  
+Rien ne t'affole  
   
 Et j'aime encore mieux ça ouh je préfère ça  
 Oui j'aime encore mieux ça j'aime encore mieux ça j’adore ça  
