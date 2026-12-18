@@ -2,3 +2,10 @@
 # L'accroche, le lieu et le domaine viennent de _config.yml.
 titre: Piano Kismar
 note: Scannez ce code pour accéder aux paroles.
+# Plan B quand le téléphone n'a pas de réseau : le wifi du piano (ouvert).
+# {reseau} est remplacé par le nom du réseau, en gras.
+wifi:
+  reseau: PIANO KISMAR
+  texte: "Pas de réseau ? Connecte-toi au wifi {reseau}, puis scanne."
+  # Sur l'affiche seulement : quand une 4G faible passe devant le wifi.
+  donnees: "Ça ne charge pas ? Coupe tes données mobiles."
