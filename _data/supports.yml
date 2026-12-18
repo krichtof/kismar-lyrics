@@ -1,7 +1,7 @@
 # Textes des supports imprimés (/affiche/ et /flyers/).
 # L'accroche, le lieu et le domaine viennent de _config.yml.
 titre: Piano Kismar
-note: Scannez ce code pour accéder aux paroles.
+note: Scanne ce code pour avoir les paroles.
 # Plan B quand le téléphone n'a pas de réseau : le wifi du piano (ouvert).
 # {reseau} est remplacé par le nom du réseau, en gras.
 wifi:
