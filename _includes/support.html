@@ -11,6 +11,7 @@
   <p class="support__domaine">{{ site.domaine }}</p>
   <div class="support__wifi">
     {% include icone-wifi.html %}
-    <p>{{ wifi.texte | replace: marque, reseau }}{% if include.donnees %}<br>{{ wifi.donnees }}{% endif %}</p>
+    {% comment %} Sur l'affiche, la place permet de garder la question et la réponse sur une ligne. {% endcomment %}
+    <p>{{ wifi.question }}{% if include.affiche %} {% else %}<br>{% endif %}{{ wifi.texte | replace: marque, reseau }}{% if include.affiche %}<br>{{ wifi.donnees }}{% endif %}</p>
   </div>
 </div>
