@@ -3,7 +3,7 @@
 
 title: Le Piano Kismar
 description: >-
-  On chante, on boit, on s'marre chez Kismar !
+  On chante, on boit, on s'marre au Zèle du Moulin !
 baseurl: ""
 url: ""
 lang: fr
@@ -11,9 +11,9 @@ icon: /assets/images/icon-512.png
 
 # Soirée en cours, reprise par l'en-tête du site, /affiche/ et /flyers/.
 # Après un changement de domaine, lancer ./qrcode.sh (régénère CNAME et le QR code).
-domaine: affoleuse.kismar.net
+domaine: moulin.kismar.net
 accroche: "On chante, on boit, on s'marre"
-lieu: "chez l'Affoleuse" # avec sa préposition : « chez Ines », « à l'Ô Dix Verres »…
+lieu: "au Zèle du Moulin" # avec sa préposition : « chez Ines », « à l'Ô Dix Verres »…
 
 markdown: kramdown
 
