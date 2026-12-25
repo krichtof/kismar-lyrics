@@ -40,6 +40,7 @@ Couplet suivant…
 - `singer` : l'interprète, écrit **exactement pareil** dans toutes ses chansons, sinon la page « Interprètes » le compte deux fois.
 - Sur la page « Interprètes », les interprètes sont triés sur le **dernier mot** de `singer` (« Jacques Brel » à B, « The Beatles » à B, « Les Inconnus » à I). Pour une exception, ajouter `singer_sort` avec le nom de tri voulu (par exemple `singer_sort: Chant populaire` pour *Bellaciao*, ou `singer_sort: Le Forestier` pour Maxime Le Forestier). Il doit être identique dans toutes les chansons de cet interprète.
 - `lang: en` pour une chanson en anglais : la langue est indiquée sur ses paroles, pour les lecteurs d'écran.
+- `origine` : **facultatif**, pour une reprise ou une adaptation. `singer` reste l'interprète que le public connaît en France, et `origine` dit, en texte libre, d'où vient la chanson (par exemple `origine: "Adaptation française de « City of New Orleans », de Steve Goodman"`). Il s'affiche en petit sous l'interprète, sur la page de la chanson et sur sa première feuille du classeur, mais pas dans les listes ni dans l'index.
 
 ### Clés propres au classeur
 

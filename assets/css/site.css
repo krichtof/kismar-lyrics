@@ -480,6 +480,14 @@ html:not(.js) .barre {
   color: var(--encre-douce);
 }
 
+/* L'œuvre d'origine d'une reprise ou d'une adaptation, en retrait de l'interprète */
+.chanson__origine {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--encre-douce);
+}
+
 .taille {
   display: flex;
   justify-content: flex-end;

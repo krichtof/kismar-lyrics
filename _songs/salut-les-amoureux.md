@@ -3,6 +3,7 @@ layout: song
 title: Salut les amoureux
 number: 44
 singer: Joe Dassin
+origine: "Adaptation française de « City of New Orleans », de Steve Goodman"
 styles: chanson
 ---
 Les matins se suivent et se ressemblent  

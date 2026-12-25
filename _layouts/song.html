@@ -18,6 +18,9 @@ layout: default
     <div>
       <h1 class="chanson__titre">{{ page.title }}</h1>
       <p class="chanson__interprete">{{ page.singer }}</p>
+      {%- if page.origine %}
+      <p class="chanson__origine" lang="fr">{{ page.origine }}</p>
+      {%- endif %}
     </div>
   </header>
 

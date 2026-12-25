@@ -85,6 +85,7 @@
         number: number,
         title: data.title,
         singer: data.singer,
+        origine: data.origine || "",
         hidden: data.hidden === "1",
         forcedColumns: data.columns === "1" ? 1 : data.columns === "2" ? 2 : 0,
         couplets: parseCouplets(template)
@@ -104,6 +105,7 @@
       var text = el("div", "head__text");
       text.appendChild(el("div", "head__title", song.title));
       text.appendChild(el("div", "head__singer", song.singer));
+      if (song.origine) text.appendChild(el("div", "head__origine", song.origine));
       var side = el("div", "head__side");
       side.appendChild(el("div", "head__number", String(song.number)));
       side.appendChild(el("div", "head__reserved"));

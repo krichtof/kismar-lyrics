@@ -97,6 +97,14 @@ body {
   color: $ink-soft;
 }
 
+// L'œuvre d'origine d'une reprise ou d'une adaptation
+.head__origine {
+  margin-top: 1mm;
+  font-size: 10pt;
+  font-style: italic;
+  color: $ink-soft;
+}
+
 .head__side {
   flex: none;
   display: flex;

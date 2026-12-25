@@ -2,7 +2,8 @@
 layout: song
 title: Travailler c'est trop dur
 number: 56
-singer: Zachary Richard
+singer: Julien Clerc
+origine: "Chanson cadienne, popularisée par Zachary Richard"
 ---
 
 Travailler, c'est trop dur, et voler, c'est pas beau  

@@ -1,6 +1,6 @@
 ---
 layout: song
-title: Sacrée bouteille
+title: Jolie bouteille
 number: 55
 singer: Graeme Allwright
 ---

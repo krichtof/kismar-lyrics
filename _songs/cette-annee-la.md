@@ -3,6 +3,7 @@ layout: song
 title: Cette année là
 number: 12
 singer: Claude Francois
+origine: "Adaptation française de « December, 1963 (Oh, What a Night) », des Four Seasons"
 styles: pop
 hidden: true
 ---

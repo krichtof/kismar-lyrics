@@ -53,7 +53,7 @@ permalink: /imprimer/
 {% assign songs = site.songs | sort: "number" %}
 <div hidden>
 {% for song in songs %}
-<template class="song-source" data-number="{{ song.number }}" data-title="{{ song.title | strip | escape }}" data-singer="{{ song.singer | strip | escape }}" data-hidden="{% if song.hidden == true %}1{% endif %}" data-columns="{{ song.print_columns }}">
+<template class="song-source" data-number="{{ song.number }}" data-title="{{ song.title | strip | escape }}" data-singer="{{ song.singer | strip | escape }}" data-origine="{{ song.origine | strip | escape }}" data-hidden="{% if song.hidden == true %}1{% endif %}" data-columns="{{ song.print_columns }}">
 {{ song.content }}
 </template>
 {% endfor %}

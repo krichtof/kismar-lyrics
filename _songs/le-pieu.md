@@ -3,6 +3,7 @@ layout: song
 title: Le pieu
 number: 41
 singer: Marc Robine
+origine: "Adaptation française de « L'Estaca », de Lluís Llach"
 styles: chanson
 hidden: true
 ---

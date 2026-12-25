@@ -3,6 +3,7 @@ layout: song
 title: L'été indien
 number: 23
 singer: Joe Dassin
+origine: "Adaptation française de « Africa », d'Albatros"
 styles: chanson
 hidden: true
 ---

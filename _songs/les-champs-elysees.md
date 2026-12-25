@@ -3,6 +3,7 @@ layout: song
 title: Les champs-elysées
 number: 13
 singer: Joe Dassin
+origine: "Adaptation française de « Waterloo Road », de Jason Crest"
 styles: chanson
 ---
 Je m'baladais sur l'avenue le cœur ouvert à l'inconnu  
