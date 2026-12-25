@@ -61,3 +61,13 @@ Qu'on trahit qu'on abandonne
 Qui nous donne envie de vivre  
 Qui donne envie de la suivre  
 Jusqu'au bout, jusqu'au bout  
+
+C'est elle que l'on matraque  
+Que l'on poursuit que l'on traque  
+C'est elle qui se soulève  
+Qui souffre et se met en grève  
+C'est elle qu'on emprisonne  
+Qu'on trahit qu'on abandonne  
+Qui nous donne envie de vivre  
+Qui donne envie de la suivre  
+Jusqu'au bout, jusqu'au bout  
