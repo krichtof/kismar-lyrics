@@ -9,7 +9,7 @@ Dernière impression faite : n° 50 à 54, avec la feuille d'index.
 Choisir « Une liste de numéros », cocher « avec la feuille d'index », et taper :
 
 ```
-12, 13, 23, 41, 44, 55, 56, 57, 58, 59, 60, 61
+12, 13, 23, 41, 44, 55, 56, 57, 58, 59, 60, 61, 62
 ```
 
 ## Détail
@@ -28,4 +28,5 @@ Choisir « Une liste de numéros », cocher « avec la feuille d'index �
 | 59 | La tendresse | nouvelle chanson |
 | 60 | Couleur menthe à l'eau | nouvelle chanson |
 | 61 | We are the world | nouvelle chanson |
-| index | Feuille d'index | nouvelles chansons 55 à 61 |
+| 62 | La housse et la couette | nouvelle chanson |
+| index | Feuille d'index | nouvelles chansons 55 à 62 |
