@@ -34,7 +34,8 @@ require "yaml"
 
 SONGS_DIR = File.expand_path("../_songs", __dir__)
 API = "https://lrclib.net/api/search"
-USER_AGENT = "kismar-lyrics/1.0 (script d'ajout de chansons)"
+# LRCLIB demande le nom de l'application, sa version et un lien vers le projet.
+USER_AGENT = "kismar-lyrics v1.0 (https://github.com/krichtof/kismar-lyrics)"
 NNBSP = "\u202F" # espace fine insécable
 
 def usage(message = nil)
@@ -105,6 +106,11 @@ def fetch(params)
   response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 20) do |http|
     http.request(request)
   end
+  if response.code == "429"
+    wait = response["Retry-After"]
+    warn "LRCLIB limite le nombre de requêtes : réessaie dans #{wait ? "#{wait} secondes" : 'quelques minutes'}."
+    exit 1
+  end
   unless response.is_a?(Net::HTTPSuccess)
     warn "LRCLIB a répondu #{response.code} : #{response.body.to_s[0, 200]}"
     exit 1
@@ -124,7 +130,10 @@ next_number = (numbers.max || 0) + 1
 # --- Recherche sur LRCLIB -------------------------------------------------------
 
 results = fetch(track_name: title_arg, artist_name: artist_arg)
-results = fetch(q: "#{title_arg} #{artist_arg}") if results.empty?
+if results.empty?
+  sleep 0.5 # LRCLIB demande une courte pause entre deux requêtes
+  results = fetch(q: "#{title_arg} #{artist_arg}")
+end
 results = results.select { |r| !r["instrumental"] && !r["plainLyrics"].to_s.strip.empty? }
 
 if results.empty?
