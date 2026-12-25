@@ -52,6 +52,18 @@ Couplet suivant…
 
 ### Ajouter une chanson
 
+**Avec le script**, qui va chercher les paroles sur [LRCLIB](https://lrclib.net), une base de paroles ouverte :
+
+```sh
+ruby scripts/ajouter_chanson.rb "Le pénitencier" "Johnny Hallyday"
+```
+
+Il crée `_songs/le-penitencier.md` avec le prochain numéro libre, l'interprète écrit comme sur le reste du site, la langue devinée (`lang: en` si besoin) et les paroles nettoyées : apostrophes droites, pas de ponctuation en fin de vers sauf `!` et `?`, une majuscule en début de vers, espaces fines insécables en français, deux espaces au bout de chaque vers. Il signale ce qu'il faut relire (un vers qui commence par « A » : faut-il « À » ?, une annotation entre crochets…). Options : `--essai` pour voir le fichier sans l'écrire, `--choix N` quand LRCLIB propose plusieurs versions (la plus complète en premier), `--interprete X` et `--lang en|fr` pour forcer. Il ne commite rien.
+
+Ensuite : relire les paroles, remplir `origine` si c'est une reprise ou une adaptation, puis passer à l'étape 3.
+
+**À la main**, si la chanson n'est pas sur LRCLIB :
+
 1. Créer le fichier dans `_songs/` (nom en minuscules, sans accents, avec des tirets).
 2. Lancer `ruby scripts/check_numbers.rb` : le script affiche le **prochain numéro libre**. Le mettre dans `number`.
 3. Relancer `ruby scripts/check_numbers.rb` : il ne doit signaler aucune erreur.
