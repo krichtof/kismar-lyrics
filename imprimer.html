@@ -22,11 +22,16 @@ permalink: /imprimer/
       <legend>Que faut-il imprimer ?</legend>
       <label><input type="radio" name="mode" value="all" checked> Tout le classeur (index et chansons)</label>
       <label><input type="radio" name="mode" value="range"> Une plage de numéros</label>
-      <div class="range-options">
+      <div class="range-options" data-mode="range">
         <label>du n° <input type="number" id="range-from" min="1" step="1"> au n° <input type="number" id="range-to" min="1" step="1"></label>
-        <label><input type="checkbox" id="range-index" checked> avec la feuille d'index</label>
+      </div>
+      <label><input type="radio" name="mode" value="list"> Une liste de numéros</label>
+      <div class="range-options" data-mode="list">
+        <label>n° <input type="text" id="list-numbers" size="24" autocomplete="off" aria-describedby="list-help"></label>
+        <p class="panel__hint" id="list-help">Séparés par des virgules, par exemple « 12, 13, 23 ». Un tiret pour une plage : « 50-56 ».</p>
       </div>
       <label><input type="radio" name="mode" value="index"> La feuille d'index seule</label>
+      <label class="panel__with-index"><input type="checkbox" id="range-index" checked> avec la feuille d'index (pour une plage ou une liste)</label>
     </fieldset>
   </form>
 

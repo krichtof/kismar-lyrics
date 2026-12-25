@@ -308,8 +308,22 @@ body {
     font: inherit;
   }
 
+  input[type="text"] {
+    font: inherit;
+  }
+
   .range-options {
     margin-left: 1.6em;
+  }
+
+  .panel__hint {
+    margin: 0 0 1mm;
+    font-size: .9em;
+    color: #555;
+  }
+
+  .panel__with-index {
+    margin-top: 2mm;
   }
 
   button {

@@ -488,11 +488,28 @@
 
   // ------------------------------------------------------------------ Panneau
 
+  // « 12, 13 ; 23 50-56 » → { numbers: {12: true, 13: true, 23: true, 50: true, …}, bad: [] }
+  function parseList(text) {
+    var numbers = {};
+    var bad = [];
+    text.split(/[\s,;]+/).forEach(function (part) {
+      if (!part) return;
+      var match = part.match(/^(\d+)(?:[-–](\d+))?$/);
+      if (!match) { bad.push(part); return; }
+      var a = parseInt(match[1], 10);
+      var b = match[2] ? parseInt(match[2], 10) : a;
+      if (a > b) { var swap = a; a = b; b = swap; }
+      for (var n = a; n <= b && n - a < 1000; n++) numbers[n] = true;
+    });
+    return { numbers: numbers, bad: bad };
+  }
+
   function setupPanel(songs, entries, totalPockets, warnings) {
     var form = document.getElementById("selection");
     var fromInput = document.getElementById("range-from");
     var toInput = document.getElementById("range-to");
     var withIndex = document.getElementById("range-index");
+    var listInput = document.getElementById("list-numbers");
     var recap = document.getElementById("recap");
     var printButton = document.getElementById("print");
     var placement = document.getElementById("placement");
@@ -506,17 +523,37 @@
     warningList.innerHTML = "";
     warnings.forEach(function (text) { warningList.appendChild(el("li", null, text)); });
 
+    var known = {};
+    songs.forEach(function (song) { known[song.number] = true; });
+
+    // Saisir un numéro coche le choix correspondant (plage ou liste).
+    form.querySelectorAll(".range-options").forEach(function (box) {
+      box.addEventListener("focusin", function () {
+        form.querySelector('input[name="mode"][value="' + box.dataset.mode + '"]').checked = true;
+        update();
+      });
+    });
+
     function update() {
       var mode = form.querySelector('input[name="mode"]:checked').value;
       var from = parseInt(fromInput.value, 10);
       var to = parseInt(toInput.value, 10);
       if (from > to) { var swap = from; from = to; to = swap; }
+      var list = parseList(listInput.value);
+      var unknown = Object.keys(list.numbers).filter(function (n) { return !known[n]; });
+
+      function songSelected(number) {
+        if (mode === "all") return true;
+        if (mode === "index") return false;
+        if (mode === "list") return list.numbers[number] === true;
+        return number >= from && number <= to;
+      }
 
       function selected(entry) {
         if (mode === "all") return true;
         if (mode === "index") return entry.kind === "index";
         if (entry.kind === "index") return withIndex.checked;
-        return entry.number >= from && entry.number <= to;
+        return songSelected(entry.number);
       }
 
       var count = 0;
@@ -532,11 +569,18 @@
       });
 
       var rangeInvalid = mode === "range" && (isNaN(from) || isNaN(to));
+      var listEmpty = mode === "list" && !list.bad.length && !Object.keys(list.numbers).length;
       if (rangeInvalid) {
         recap.textContent = "Indiquez les deux numéros de la plage.";
         printButton.disabled = true;
+      } else if (mode === "list" && list.bad.length) {
+        recap.textContent = "Je ne comprends pas : « " + list.bad.join(" », « ") + " ». Séparez les numéros par des virgules.";
+        printButton.disabled = true;
+      } else if (listEmpty) {
+        recap.textContent = "Indiquez au moins un numéro.";
+        printButton.disabled = true;
       } else if (!count) {
-        recap.textContent = "Aucune chanson dans cette plage.";
+        recap.textContent = mode === "list" ? "Aucune chanson avec ces numéros." : "Aucune chanson dans cette plage.";
         printButton.disabled = true;
       } else {
         var low = Math.min.apply(null, pockets);
@@ -544,14 +588,16 @@
         var where = low === high ? "pochette P" + low : "pochettes P" + low + " à P" + high;
         recap.textContent = count + (count > 1 ? " feuilles à imprimer" : " feuille à imprimer") +
           " (une face chacune) · " + where + " · classeur complet : " + totalPockets + " pochettes.";
+        if (mode === "list" && unknown.length) {
+          recap.textContent += " Aucune chanson pour " + (unknown.length > 1 ? "les n° " : "le n° ") + unknown.join(", ") + ".";
+        }
         printButton.disabled = false;
       }
 
       // Tableau de rangement pour les chansons sélectionnées.
       placement.innerHTML = "";
       songs.forEach(function (song) {
-        if (mode === "index") return;
-        if (mode === "range" && !(song.number >= from && song.number <= to)) return;
+        if (!songSelected(song.number)) return;
         var row = el("tr");
         row.appendChild(el("td", "num", String(song.number)));
         var name = el("td", null, song.title + " ");

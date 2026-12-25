@@ -135,7 +135,7 @@ Elle n'a aucun lien depuis le site et n'est pas indexée par les moteurs de rech
 3. 2 colonnes sur 2 pages, en réduisant la police jusqu'à 14 pt si besoin ;
 4. en dernier recours, 3 pages.
 
-Le panneau du haut (non imprimé) permet de choisir : **tout le classeur**, **une plage de numéros** (avec ou sans l'index) ou **la feuille d'index seule**. Il affiche le nombre de feuilles à imprimer, les pochettes concernées, les éventuelles alertes et le tableau de rangement.
+Le panneau du haut (non imprimé) permet de choisir : **tout le classeur**, **une plage de numéros**, **une liste de numéros** (par exemple « 12, 13, 23, 50-56 », pratique après avoir modifié quelques chansons éparpillées) ou **la feuille d'index seule**. La plage et la liste peuvent être imprimées avec ou sans la feuille d'index. Il affiche le nombre de feuilles à imprimer, les pochettes concernées, les éventuelles alertes et le tableau de rangement.
 
 ### Imprimer
 
