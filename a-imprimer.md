@@ -9,7 +9,7 @@ Dernière impression faite : n° 50 à 54, avec la feuille d'index.
 Choisir « Une liste de numéros », cocher « avec la feuille d'index », et taper :
 
 ```
-12, 13, 23, 41, 44, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64
+12, 13, 23, 41, 44, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
 ```
 
 ## Détail
@@ -23,7 +23,7 @@ Choisir « Une liste de numéros », cocher « avec la feuille d'index �
 | 44 | Salut les amoureux | origine ajoutée (adaptation) |
 | 55 | Jolie bouteille | nouvelle chanson |
 | 56 | Travailler c'est trop dur | nouvelle chanson (Julien Clerc, origine Zachary Richard) |
-| 57 | Sans la nommer | nouvelle chanson |
+| 57 | Sans la nommer | nouvelle chanson (refrain final chanté deux fois) |
 | 58 | Tombé du ciel | nouvelle chanson |
 | 59 | La tendresse | nouvelle chanson |
 | 60 | Couleur menthe à l'eau | nouvelle chanson |
@@ -31,4 +31,5 @@ Choisir « Une liste de numéros », cocher « avec la feuille d'index �
 | 62 | La housse et la couette | nouvelle chanson |
 | 63 | Ivrogne et pourquoi pas | nouvelle chanson |
 | 64 | La vie ne vaut rien | nouvelle chanson |
-| index | Feuille d'index | nouvelles chansons 55 à 64 |
+| 65 | Les petits papiers | nouvelle chanson |
+| index | Feuille d'index | nouvelles chansons 55 à 65 |
