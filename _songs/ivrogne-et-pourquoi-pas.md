@@ -3,6 +3,7 @@ layout: song
 title: Ivrogne et pourquoi pas
 number: 63
 singer: Frasiak
+origine: "Texte de Bernard Dimey"
 ---
 
 Ivrogne c'est un mot qui nous vient de province  
