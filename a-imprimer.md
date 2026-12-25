@@ -9,7 +9,7 @@ Dernière impression faite : n° 50 à 54, avec la feuille d'index.
 Choisir « Une liste de numéros », cocher « avec la feuille d'index », et taper :
 
 ```
-12, 13, 23, 41, 44, 55, 56
+12, 13, 23, 41, 44, 55, 56, 57
 ```
 
 ## Détail
@@ -23,4 +23,5 @@ Choisir « Une liste de numéros », cocher « avec la feuille d'index �
 | 44 | Salut les amoureux | origine ajoutée (adaptation) |
 | 55 | Jolie bouteille | nouvelle chanson |
 | 56 | Travailler c'est trop dur | nouvelle chanson (Julien Clerc, origine Zachary Richard) |
-| index | Feuille d'index | nouvelles chansons 55 et 56 |
+| 57 | Sans la nommer | nouvelle chanson |
+| index | Feuille d'index | nouvelles chansons 55, 56 et 57 |
