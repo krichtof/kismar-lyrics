@@ -9,7 +9,7 @@ Dernière impression faite : n° 50 à 54, avec la feuille d'index.
 Choisir « Une liste de numéros », cocher « avec la feuille d'index », et taper :
 
 ```
-12, 13, 23, 41, 44, 55, 56, 57, 58
+12, 13, 23, 41, 44, 55, 56, 57, 58, 59
 ```
 
 ## Détail
@@ -25,4 +25,5 @@ Choisir « Une liste de numéros », cocher « avec la feuille d'index �
 | 56 | Travailler c'est trop dur | nouvelle chanson (Julien Clerc, origine Zachary Richard) |
 | 57 | Sans la nommer | nouvelle chanson |
 | 58 | Tombé du ciel | nouvelle chanson |
-| index | Feuille d'index | nouvelles chansons 55 à 58 |
+| 59 | La tendresse | nouvelle chanson |
+| index | Feuille d'index | nouvelles chansons 55 à 59 |
