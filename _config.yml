@@ -29,6 +29,7 @@ exclude:
   - brief.md
   - brief-classeur.md
   - README.md
+  - a-imprimer.md
   - LICENSE.txt
   - lancer-kismar.sh
   - arreter-kismar.sh
